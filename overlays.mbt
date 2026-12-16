@@ -775,7 +775,7 @@ pub fn specimen_pro_view(
           ),
         ])
       "code-view" =>
-        @components.code_view(
+        @editor.code_view(
           "pub fn hello() -> String {\n  let msg = \"native+js\" // zero extern js\n  msg\n}",
           language="mbt",
           viewport_height=96.0,
@@ -784,21 +784,21 @@ pub fn specimen_pro_view(
           id="demo-code-view",
         )
       "diff-view" =>
-        @components.diff_view(
+        @editor.diff_view(
           "let target = \"hermes\"\nlet mode = \"legacy\"",
           "let target = \"native+js\"\nlet mode = \"pure-mbt\"",
           palette=Some(pal),
           id="demo-diff-view",
         )
       "markdown-view" =>
-        @components.markdown_document(
+        @editor.markdown_document(
           "# Heading\n\nSupports **bold**, `inline`, and CJK混合 spacing.\n\n```mbt\nlet x = 42\n```",
           streaming=true,
           cjk_spacing=true,
           id="demo-markdown-doc",
         )
       "math-formula" =>
-        @components.math_formula_view(
+        @editor.math_formula_view(
           "E = mc^2 + \\frac{1}{2}mv^2",
           font_size=16.0,
           palette=Some(pal),
@@ -808,13 +808,13 @@ pub fn specimen_pro_view(
         @view.vstack(class="gap-3 self-start max-w-[36rem]", [
           @view.vstack(class="gap-1.5 self-start w-full", [
             @view.label("Preview", class="text-[12] font-semibold text-muted"),
-            @components.rich_text_view(
+            @editor.rich_text_view(
               model.rich_text_val,
               palette=Some(pal),
               id="demo-rich-text-view",
             ),
           ]),
-          @components.rich_editor_view(
+          @editor.rich_editor_view(
             model.rich_text_val,
             fn(s) { dispatch(SetRichText(s)) },
             palette=Some(pal),
@@ -822,7 +822,7 @@ pub fn specimen_pro_view(
           ),
         ])
       "rich-editor-viewport" =>
-        @components.rich_editor_viewport(
+        @editor.rich_editor_viewport(
           model.rich_editor_ctrl,
           viewport_width=420.0,
           viewport_height=160.0,

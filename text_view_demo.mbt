@@ -21,7 +21,7 @@ pub fn text_view_demo_page(
   ) -> @view.ViewNode[PlaygroundMsg, @view.NoEnv] {
     @view.vstack(class="w-full gap-1.5 overflow-hidden", [
       @view.label(tex, class="text-[12] font-mono text-label"),
-      @components.math_formula_view(
+      @editor.math_formula_view(
         tex,
         font_size=22.0,
         display=true,

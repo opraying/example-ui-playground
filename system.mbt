@@ -408,7 +408,7 @@ pub fn specimen_lab_view(
             @components.reactive_show(
               fn() { lab.show_docs.get() },
               fn() {
-                @components.markdown_document(
+                @editor.markdown_document(
                   "## Dual-Target Architecture\n\nCore `holt/app` DSL, TEA, Router, Motion, Form, Sandbox & Kit run identically on **Pure Native** and **MBT-JS**.",
                   id="lab-markdown",
                 )

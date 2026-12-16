@@ -1345,7 +1345,7 @@ fn verify_chat_docs_view(
           "Side-by-side live rich text editing and streaming-ready Markdown rendering.",
           "Docs",
           [
-            @components.rich_editor_viewport(
+            @editor.rich_editor_viewport(
               model.rich_editor_ctrl,
               viewport_width=460.0,
               viewport_height=150.0,
@@ -1355,7 +1355,7 @@ fn verify_chat_docs_view(
               palette=Some(pal),
               id="ve-chat-rich-editor",
             ),
-            @components.markdown_document(
+            @editor.markdown_document(
               "### Architecture Notes\n\n- **Zero-copy** reactive signal graph\n- **CJK混合** spacing & code blocks\n\n```mbt\nlet ok = true\n```",
               streaming=true,
               cjk_spacing=true,

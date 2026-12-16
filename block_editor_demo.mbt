@@ -17,7 +17,7 @@ pub fn block_editor_demo_page(
     let seed = block_editor_seed()
     // Prefer the shared rich_editor controller when present; also offer a
     // markdown reader outline so "blocks" are visible without inventing handles.
-    let editor = @components.rich_editor_viewport(
+    let editor = @editor.rich_editor_viewport(
       model.rich_editor_ctrl,
       viewport_width=420.0,
       viewport_height=200.0,
@@ -33,7 +33,7 @@ pub fn block_editor_demo_page(
         "Reader outline (markdown_document)",
         class="text-[12] font-semibold text-muted",
       ),
-      @components.markdown_document(
+      @editor.markdown_document(
         seed,
         id="block-editor-outline",
         class="text-[12]",

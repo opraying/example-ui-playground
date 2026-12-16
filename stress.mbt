@@ -478,12 +478,12 @@ pub fn stress_app(
                           |> @view.with_class(
                             "text-[12] font-semibold text-foreground",
                           ),
-                          @components.rich_text_view(
+                          @editor.rich_text_view(
                             "**Selectable Rich Text**: Holt *ColorOnlyThemePass*, *LocalePass*, `VirtualList` (5,200 rows), and `OverlayStack` optical dimming.",
                             palette=Some(pal),
                             id="stress-rich-text",
                           ),
-                          @components.rich_editor_viewport(
+                          @editor.rich_editor_viewport(
                             rich_ctrl,
                             viewport_height=160.0,
                             palette=Some(pal),

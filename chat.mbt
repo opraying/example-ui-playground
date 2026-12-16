@@ -47,7 +47,7 @@ fn chat_bubble(
             "Holt Assistant",
             class="text-[10px] font-bold text-muted",
           ),
-          @components.markdown_document(
+          @editor.markdown_document(
             body,
             id="chat-md-\{idx}",
             class="text-[12]",
