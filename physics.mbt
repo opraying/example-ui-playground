@@ -23,7 +23,7 @@ pub fn physics_demo_page(
         "Honest gap",
         "What we are not faking",
         [
-          @view.label(
+          @view.paragraph(
             "Presence/FLIP arena only — no full physics playground chrome or freehand trajectory editor.",
             class="text-[12] text-muted leading-snug max-w-[28rem]",
           ),

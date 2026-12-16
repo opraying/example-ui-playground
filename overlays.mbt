@@ -431,7 +431,7 @@ pub fn specimen_pro_view(
             ),
           ]),
           @view.vstack(
-            class="w-full h-[110] rounded-(--radius-control) border border-line overflow-hidden",
+            class="w-full h-[190] rounded-(--radius-control) border border-line overflow-hidden",
             [
               @components.dock_area(
                 model.sig_dock,

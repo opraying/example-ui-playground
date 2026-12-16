@@ -212,7 +212,7 @@ pub fn stocks_demo_page(
             "Honest gap",
             "What we are not faking",
             [
-              @view.label(
+              @view.paragraph(
                 "No live market feed, candles, order book, depth, or tape — static sample series + kit charts only.",
                 class="text-[12] text-muted leading-snug max-w-[28rem]",
               ),

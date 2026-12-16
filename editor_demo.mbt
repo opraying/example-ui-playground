@@ -34,7 +34,7 @@ pub fn editor_demo_page(
         "Honest gap",
         "What we are not faking",
         [
-          @view.label(
+          @view.paragraph(
             "No full document chrome, collaboration, or a full editor shell — kit rich_text_view / rich_editor_view only.",
             class="text-[12] text-muted leading-snug max-w-[28rem]",
           ),

@@ -74,7 +74,7 @@ pub fn block_editor_demo_page(
           "Honest gap",
           "What we are not faking",
           [
-            @view.label(
+            @view.paragraph(
               "No slash menu, drag handles, selection toolbar, or block-editor chrome — kit rich_editor_viewport + markdown_document only.",
               class="text-[12] text-muted leading-snug max-w-[28rem]",
             ),

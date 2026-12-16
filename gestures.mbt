@@ -23,7 +23,7 @@ pub fn gestures_demo_page(
         "Honest gap",
         "What we are not faking",
         [
-          @view.label(
+          @view.paragraph(
             "Pan/pinch/rotation recognizers stay host-side; this page shows our native gesture physics arena.",
             class="text-[12] text-muted leading-snug max-w-[28rem]",
           ),

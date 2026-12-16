@@ -26,7 +26,7 @@ fn chat_bubble(
         class="max-w-[360] px-3 py-2 rounded-(--radius-card) bg-accent gap-0.5",
         [
           @view.label("You", class="text-[10px] font-bold text-on-accent"),
-          @view.label(body, class="text-[12] text-on-accent leading-snug"),
+          @view.paragraph(body, class="text-[12] text-on-accent leading-snug"),
         ],
       ),
     ])
@@ -156,7 +156,7 @@ pub fn chat_demo_page(
               "Honest gap",
               "What we are not faking",
               [
-                @view.label(
+                @view.paragraph(
                   "No conversation sidebar, streaming tokens, or tool cards — kit bubbles + markdown + input only. Deep `chat-docs` arena stays for verify routers.",
                   class="text-[12] text-muted leading-snug max-w-[28rem]",
                 ),

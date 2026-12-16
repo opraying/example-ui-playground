@@ -29,7 +29,7 @@ pub fn color_picker_demo_page(
         "Honest gap",
         "What we are not faking",
         [
-          @view.label(
+          @view.paragraph(
             "Full OKLCH/HSV wheels and eyedropper are only as deep as the kit color_picker widget — no invented host color APIs.",
             class="text-[12] text-muted leading-snug max-w-[28rem]",
           ),

@@ -65,7 +65,7 @@ pub fn text_view_demo_page(
         "Honest gap",
         "What we are not faking",
         [
-          @view.label(
+          @view.paragraph(
             "No browser KaTeX/MathJax. Layout is native `@richtext.parse_tex_math` → HDB1 `DrawText`/`FillRect`/`DrawLine` replayed via CoreText on macOS. TeX coverage is the native `@richtext` subset (fractions, scripts, big operators, radicals, matrices).",
             class="text-[12] text-muted leading-snug max-w-[28rem]",
           ),

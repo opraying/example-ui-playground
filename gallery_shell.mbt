@@ -720,19 +720,18 @@ pub fn view_playground(
           @view.label(badge, class="text-[10px] text-muted shrink-0"),
         )
       }
-      ui_pressable(
-        id="nav-" + d.id,
-        class="mx-2 h-[30] px-2.5 rounded-(--radius-control) flex-row items-center gap-2.5 shrink-0",
-        on_click=Some(fn() { dispatch(SelectDemo(d.id)) }),
-        children=row_children,
-      )
-      |> @view.bind_class(fn() {
-        if selected {
+      let row_cls = "mx-2 h-[30] px-2.5 rounded-(--radius-control) flex-row items-center gap-2.5 shrink-0 " +
+        (if selected {
           "bg-surface border border-line shadow-(--shadow-control)"
         } else {
           "bg-transparent border border-transparent hover:bg-hover"
-        }
-      })
+        })
+      ui_pressable(
+        id="nav-" + d.id,
+        class=row_cls,
+        on_click=Some(fn() { dispatch(SelectDemo(d.id)) }),
+        children=row_children,
+      )
     }
 
     fn part_heading(
@@ -1423,18 +1422,30 @@ pub fn app_preset(
 }
 
 ///|
+let gallery_comp_singleton : Ref[
+  @effect_ui.UiComp[Unit, PlaygroundModel, PlaygroundMsg, @effect_ui.NoEnv]?,
+] = {
+  val: None,
+}
+
+///|
 pub fn gallery_app() -> @view.ViewNode[Unit, @view.NoEnv] {
   if is_stress_mode() {
     stress_app()
   } else {
-    @effect_ui.ViewCtx::make(()).child(
-      playground_comp_with(
-        dark_mode=resolve_boot_dark(),
-        design_id=resolve_boot_design(),
-        initial_demo=resolve_boot_demo(),
-        settings_open=resolve_boot_settings(),
-      ),
-      (),
-    )
+    let comp = match gallery_comp_singleton.val {
+      Some(c) => c
+      None => {
+        let c = playground_comp_with(
+          dark_mode=resolve_boot_dark(),
+          design_id=resolve_boot_design(),
+          initial_demo=resolve_boot_demo(),
+          settings_open=resolve_boot_settings(),
+        )
+        gallery_comp_singleton.val = Some(c)
+        c
+      }
+    }
+    @effect_ui.ViewCtx::make(()).child(comp, ())
   }
 }

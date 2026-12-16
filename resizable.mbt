@@ -98,7 +98,7 @@ pub fn resizable_demo_page(
         "Honest gap",
         "What we are not faking",
         [
-          @view.label(
+          @view.paragraph(
             "No freeform multi-handle resize chrome beyond kit `aspect_ratio_box` and `split_view`. Dock workspace is a separate slot.",
             class="text-[12] text-muted leading-snug max-w-[28rem]",
           ),

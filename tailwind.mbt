@@ -23,7 +23,7 @@ pub fn tailwind_demo_page(
         "Honest gap",
         "What we are not faking",
         [
-          @view.label(
+          @view.paragraph(
             "Theme / breakpoint arena only — not a full Tailwind CDN runtime or JIT compiler in the gallery shell.",
             class="text-[12] text-muted leading-snug max-w-[28rem]",
           ),

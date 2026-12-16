@@ -34,7 +34,7 @@ pub fn terminal_demo_page(
         "Honest gap",
         "What we are not faking",
         [
-          @view.label(
+          @view.paragraph(
             "Gallery specimen only — no live shell session, resize chrome, or host PTY wiring on this page.",
             class="text-[12] text-muted leading-snug max-w-[28rem]",
           ),

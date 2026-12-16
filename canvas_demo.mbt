@@ -36,7 +36,7 @@ pub fn canvas_demo_page(
         "Honest gap",
         "What we are not faking",
         [
-          @view.label(
+          @view.paragraph(
             "Freehand ink, pressure, and multi-layer canvas tools are not wired — these are kit drawing + media probes only.",
             class="text-[12] text-muted leading-snug max-w-[28rem]",
           ),

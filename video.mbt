@@ -42,7 +42,7 @@ pub fn video_demo_page(
         "Honest gap",
         "What we are not faking",
         [
-          @view.label(
+          @view.paragraph(
             "No playlist, scrubber skin, PiP, or fullscreen chrome beyond host controls. ui-host UiVideo binds AVPlayerLayer; headless screenshots may not composite the player layer (same class of capture limit as WebView).",
             class="text-[12] text-muted leading-snug max-w-[28rem]",
           ),

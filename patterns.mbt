@@ -110,7 +110,7 @@ pub fn patterns_demo_page(
               "Honest gap",
               "What we are not faking",
               [
-                @view.label(
+                @view.paragraph(
                   "Composed from existing kit/motion primitives — not a full pattern catalog or design-token browser.",
                   class="text-[12] text-muted leading-snug max-w-[28rem]",
                 ),

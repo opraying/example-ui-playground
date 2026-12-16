@@ -136,7 +136,7 @@ pub fn nav_stack_demo_page(
         "Honest gap",
         "What we are not faking",
         [
-          @view.label(
+          @view.paragraph(
             "No iOS UINavigationController large-title chrome or swipe-back host — Holt header + `@router.Router`. `interactive_pop_progress` drives translate/opacity (same channel as stack_view); gallery does not demo a gesture.",
             class="text-[12] text-muted leading-snug max-w-[28rem]",
           ),

@@ -107,7 +107,7 @@ pub fn dock_demo_page(
           "Honest gap",
           "What we are not faking",
           [
-            @view.label(
+            @view.paragraph(
               "Kit `dock_area` layout only — no floating tear-off windows, drag-to-dock gestures, or workspace persistence chrome.",
               class="text-[12] text-muted leading-snug max-w-[28rem]",
             ),

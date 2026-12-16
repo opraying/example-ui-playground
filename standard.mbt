@@ -29,7 +29,7 @@ pub fn standard_demo_page(
         "Honest gap",
         "What we are not faking",
         [
-          @view.label(
+          @view.paragraph(
             "Process/spawn, crypto suite, and buffer APIs are only shown where the lab caps probe already exercises host bridges — nothing invented.",
             class="text-[12] text-muted leading-snug max-w-[28rem]",
           ),

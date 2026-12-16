@@ -128,7 +128,7 @@ fn ve_card(
     @view.hstack(class="w-full items-start justify-between gap-2", [
       @view.vstack(class="flex-1 min-w-0 gap-0.5", [
         @view.label(title, class="text-[12] font-bold text-label"),
-        @view.label(subtitle, class="text-[11px] text-muted"),
+        @view.paragraph(subtitle, class="text-[11px] text-muted"),
       ]),
       @components.with_kit_ctx(content_key=playground_msg_key, fn(ctx) {
         @components.badge(ctx, label=badge_text, tone="info")

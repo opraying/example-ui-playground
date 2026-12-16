@@ -28,7 +28,7 @@ fn wrap_deep_arena(
         "Honest gap",
         "What we are not faking",
         [
-          @view.label(
+          @view.paragraph(
             note,
             class="text-[12] text-muted leading-snug max-w-[28rem]",
           ),

@@ -38,7 +38,7 @@ pub fn webview_demo_page(
         "Honest gap",
         "What we are not faking",
         [
-          @view.label(
+          @view.paragraph(
             "No URL chrome, history stack, or download UI. ui-host UiWebView binds WKWebView on mount; headless and on-screen --screenshot captures composite WKWebView snapshots into the surface rect. Video stays a separate gap slot.",
             class="text-[12] text-muted leading-snug max-w-[28rem]",
           ),

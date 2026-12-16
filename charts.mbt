@@ -39,7 +39,7 @@ pub fn plot_demo_page(
         "Honest gap",
         "What we are not faking",
         [
-          @view.label(
+          @view.paragraph(
             "Interactive brush/zoom and live streaming series are not wired — kit chart specimens only.",
             class="text-[12] text-muted leading-snug max-w-[28rem]",
           ),

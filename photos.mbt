@@ -3,12 +3,6 @@
 /// Holt composition, not Photos.app chrome.
 
 ///|
-fn photos_tile_src(hue : String, label : String) -> String {
-  // Compact SVG data URI — same approach as images.mbt (no asset pipeline).
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' preserveAspectRatio='none'%3E%3Crect width='160' height='160' fill='%23\{hue}'/%3E%3Ctext x='80' y='88' text-anchor='middle' fill='white' font-size='22' font-family='sans-serif'%3E\{label}%3C/text%3E%3C/svg%3E"
-}
-
-///|
 fn photos_album_hues(album : String) -> Array[String] {
   match album {
     "alps" => ["0ea5e9", "0284c7", "0369a1", "38bdf8", "7dd3fc", "075985"]
@@ -95,12 +89,12 @@ pub fn photos_demo_page(
                 let hue = hues[n.to_int() % n_hues]
                 let label = "\{n.to_int() + 1}"
                 @view.vstack(
-                  class="w-full h-full rounded-[8] border border-line overflow-hidden",
+                  testid="photos-tile-\{n}",
+                  class="w-full h-full rounded-[8] border border-line items-center justify-center bg-[#\{hue}]",
                   [
-                    ui_image(
-                      photos_tile_src(hue, label),
-                      class="w-full h-full object-fill",
-                      id="photos-tile-\{n}",
+                    @view.label(
+                      label,
+                      class="text-[20] font-bold text-white",
                     ),
                   ],
                 )
@@ -139,7 +133,7 @@ pub fn photos_demo_page(
               "Honest gap",
               "What we are not faking",
               [
-                @view.label(
+                @view.paragraph(
                   "No Photos.app library chrome, viewer, iCloud, or real camera roll — SVG tiles + kit LazyGrid/chips only. Stress-5200 virtual list remains available under deep verify routes.",
                   class="text-[12] text-muted leading-snug max-w-[28rem]",
                 ),

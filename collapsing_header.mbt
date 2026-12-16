@@ -91,7 +91,7 @@ pub fn collapsing_header_demo_page(
               "Honest gap",
               "What we are not faking",
               [
-                @view.label(
+                @view.paragraph(
                   "Height interpolates from real scroll offset (`on_scroll`). Not a sticky-only `above_natives` bar, and not large-title chrome with blur/mask.",
                   class="text-[12] text-muted leading-snug max-w-[28rem]",
                 ),
