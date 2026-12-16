@@ -23,7 +23,7 @@ pub fn sheet_demo_page(
         "Left, right, or bottom sheet",
         [embed("sheet-panel")],
         id="sheet-card",
-        hug=true,
+        wide=true,
       ),
       gallery_card(
         "Modal",

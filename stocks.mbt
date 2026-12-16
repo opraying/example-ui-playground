@@ -3,8 +3,21 @@
 /// Holt kit charts, not a live market feed.
 
 ///|
-fn stocks_xs() -> Array[Double] {
-  [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0]
+fn chart_series_norm(ys : Array[Double]) -> (Array[Double], Array[Double]) {
+  let n = ys.length()
+  if n == 0 {
+    return ([], [])
+  }
+  let (lo, hi) = @chart.extent(ys)
+  let span = if hi > lo { hi - lo } else { 1.0 }
+  let denom = if n > 1 { (n - 1).to_double() } else { 1.0 }
+  let nx : Array[Double] = []
+  let ny : Array[Double] = []
+  for i, y in ys {
+    nx.push(i.to_double() / denom)
+    ny.push(0.1 + 0.8 * ((y - lo) / span))
+  }
+  (nx, ny)
 }
 
 ///|
@@ -54,7 +67,6 @@ pub fn stocks_demo_page(
   @components.reactive_scoped(
     fn() {
       let selected = @components.owned_signal("HOLT")
-      let xs = stocks_xs()
 
       let quotes = @components.reactive_dyn(
         fn() {
@@ -121,6 +133,13 @@ pub fn stocks_demo_page(
         fn() {
           let sym = selected.get()
           let (ys, tone, price, detail) = stocks_series(sym)
+          let (nx, ny) = chart_series_norm(ys)
+          let dp = @chart.default_palette()
+          let series_color = match tone {
+            SeriesSuccess => dp[1]
+            SeriesDanger => dp[5]
+            _ => dp[0]
+          }
           @view.vstack(class="w-full gap-2", [
             @view.hstack(class="w-full items-baseline justify-between gap-2", [
               @view.label(sym, class="text-sm font-semibold text-label"),
@@ -135,27 +154,32 @@ pub fn stocks_demo_page(
             @view.hstack(class="w-full flex-wrap items-start gap-3", [
               @view.vstack(class="gap-1 self-start", [
                 @view.label("Line", class="text-[11] font-semibold text-muted"),
-                @components.line_chart(
-                  xs,
-                  ys,
-                  width=280.0,
-                  height=110.0,
-                  curve=@chart.CurveKind::Monotone,
-                  tone~,
-                  palette=Some(pal),
+                @chart.declarative_canvas(
+                  @chart.build_line_batch(
+                    { x: 4.0, y: 4.0, w: 272.0, h: 102.0 },
+                    nx,
+                    ny,
+                    curve=@chart.CurveKind::Monotone,
+                    stroke_color=series_color,
+                  ),
+                  280.0,
+                  110.0,
                   id="stocks-line-\{sym}",
                 ),
               ]),
               @view.vstack(class="gap-1 self-start", [
                 @view.label("Area", class="text-[11] font-semibold text-muted"),
-                @components.area_chart(
-                  xs,
-                  ys,
-                  width=280.0,
-                  height=110.0,
-                  curve=@chart.CurveKind::Monotone,
-                  tone~,
-                  palette=Some(pal),
+                @chart.declarative_canvas(
+                  @chart.build_area_batch(
+                    { x: 4.0, y: 4.0, w: 272.0, h: 102.0 },
+                    nx,
+                    None,
+                    ny,
+                    curve=@chart.CurveKind::Monotone,
+                    fill_color=series_color,
+                  ),
+                  280.0,
+                  110.0,
                   id="stocks-area-\{sym}",
                 ),
               ]),

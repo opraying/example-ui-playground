@@ -51,7 +51,7 @@ pub fn overlays_demo_page(
         "Sheet panel, modal, alert",
         [embed("sheet-panel")],
         id="overlays-card-sheet",
-        hug=true,
+        wide=true,
       ),
       gallery_card(
         "Toast",
@@ -674,17 +674,14 @@ pub fn specimen_pro_view(
           palette=Some(pal),
           id="demo-bar-chart",
         )
-      "band-bar" =>
+      "band-bar" => {
+        let dp = @chart.default_palette()
         @view.vstack(class="gap-1.5 self-start", [
-          @components.band_bar_chart(
-            [
-              ("Q1", 24.0, SeriesAccent),
-              ("Q2", 42.0, SeriesSuccess),
-              ("Q3", 36.0, SeriesWarning),
-            ],
+          @chart.bar_chart(
+            [("Q1", 24.0), ("Q2", 42.0), ("Q3", 36.0)],
             width=280.0,
             height=80.0,
-            palette=Some(pal),
+            palette=[dp[0], dp[1], dp[2]],
             id="demo-band-bar",
           ),
           @view.hstack(width=420.0, class="justify-around px-4", [
@@ -702,45 +699,58 @@ pub fn specimen_pro_view(
             ]),
           ]),
         ])
-      "line-area" =>
+      }
+      "line-area" => {
+        let dp = @chart.default_palette()
+        let (lx, ly) = chart_series_norm([12.0, 28.0, 19.0, 41.0, 35.0])
+        let (ax, ay) = chart_series_norm([8.0, 18.0, 14.0, 30.0, 26.0])
         @view.hstack(class="items-start gap-4 flex-wrap self-start", [
           @view.vstack(class="gap-1.5 self-start", [
             @view.label("Line", class="text-[12] font-semibold text-label"),
-            @components.line_chart(
-              [0.0, 1.0, 2.0, 3.0, 4.0],
-              [12.0, 28.0, 19.0, 41.0, 35.0],
-              width=260.0,
-              height=96.0,
-              curve=@chart.CurveKind::Monotone,
-              palette=Some(pal),
+            @chart.declarative_canvas(
+              @chart.build_line_batch(
+                { x: 4.0, y: 4.0, w: 252.0, h: 88.0 },
+                lx,
+                ly,
+                curve=@chart.CurveKind::Monotone,
+                stroke_color=dp[0],
+              ),
+              260.0,
+              96.0,
               id="demo-line-chart",
             ),
           ]),
           @view.vstack(class="gap-1.5 self-start", [
             @view.label("Area", class="text-[12] font-semibold text-label"),
-            @components.area_chart(
-              [0.0, 1.0, 2.0, 3.0, 4.0],
-              [8.0, 18.0, 14.0, 30.0, 26.0],
-              width=260.0,
-              height=96.0,
-              curve=@chart.CurveKind::Monotone,
-              palette=Some(pal),
+            @chart.declarative_canvas(
+              @chart.build_area_batch(
+                { x: 4.0, y: 4.0, w: 252.0, h: 88.0 },
+                ax,
+                None,
+                ay,
+                curve=@chart.CurveKind::Monotone,
+                fill_color=dp[1],
+              ),
+              260.0,
+              96.0,
               id="demo-area-chart",
             ),
           ]),
         ])
-      "pie-chart" =>
-        @components.pie_chart(
-          [
-            ("Native", 58.0, SeriesAccent),
-            ("JS", 28.0, SeriesSuccess),
-            ("Assets", 14.0, SeriesWarning),
-          ],
-          size=96.0,
-          inner_ratio=0.45,
-          palette=Some(pal),
+      }
+      "pie-chart" => {
+        let dp = @chart.default_palette()
+        let slices = @chart.pie_layout(
+          [58.0, 28.0, 14.0],
+          [dp[0], dp[1], dp[2]],
+        )
+        @chart.declarative_canvas(
+          @chart.build_pie_batch(48.0, 48.0, 20.0, 44.0, slices),
+          96.0,
+          96.0,
           id="demo-pie-chart",
         )
+      }
       "stacked-frame" =>
         @view.vstack(class="gap-2", [
           @components.stacked_bar(
