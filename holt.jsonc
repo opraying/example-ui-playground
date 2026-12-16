@@ -1,0 +1,51 @@
+// Holt declarative project manifest (`example-ui-playground`, standalone example)
+{
+  "name": "example-ui-playground",
+  "id": "dev.verx.example.ui-playground",
+  "title": "Verx: UI Playground",
+  "version": "0.1.0",
+  "entry": "main.mbt",
+  "output": "example-ui-playground-main",
+  "platforms": [
+    "macos",
+    "ios",
+    "android",
+    "linux",
+    "windows",
+    "web"
+  ],
+  "window": [
+    1180,
+    900
+  ],
+  "resources": [
+    {
+      "kind": "Fs",
+      "name": "Lab",
+      "sandbox": true,
+      "root": "container"
+    },
+    {
+      "kind": "Db",
+      "name": "lab.sqlite",
+      "location": "Lab",
+      "encrypted": false
+    }
+  ],
+  "privacy": [
+    "accessibility",
+    "screenRecording",
+    "inputMonitoring",
+    "camera",
+    "photoLibrary",
+    "location"
+  ],
+  "privacyUsage": {
+    "accessibility": "UI Playground Apple Platform demo uses Accessibility for global input specimens.",
+    "screenRecording": "UI Playground Apple Platform demo shows the Screen Recording permission surface.",
+    "inputMonitoring": "UI Playground Apple Platform demo uses Input Monitoring for global key capture.",
+    "camera": "UI Playground Apple Platform demo exercises the camera permission prompt.",
+    "photoLibrary": "UI Playground Apple Platform demo exercises the photo library permission prompt.",
+    "location": "UI Playground Apple Platform demo exercises the location permission prompt."
+  }
+}

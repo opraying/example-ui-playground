@@ -1,0 +1,2 @@
+/// Gallery stocks helpers.
+supported_targets = "native+js"

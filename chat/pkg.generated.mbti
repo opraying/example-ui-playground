@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/example-ui-playground/chat"
+
+// Values
+pub fn glyphs_ready() -> Bool
+
+pub fn local_ready() -> Bool
+
+pub fn markdown_ready() -> Bool
+
+pub fn parts_ready() -> Bool
+
+pub fn scripts_ready() -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

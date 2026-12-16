@@ -1,0 +1,806 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/example-ui-playground"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/caps/Fs",
+  "opraying/holt/Form",
+  "opraying/holt/StyleTheme",
+  "opraying/reactive/Reactive",
+  "opraying/ui-kit/UiKitBehaviors",
+  "opraying/ui-kit/UiKitEditor",
+  "opraying/ui-kit/UiKitReactive",
+  "opraying/ui-kit/UiKitSkinCore",
+  "opraying/ui/Ui",
+}
+
+// Values
+pub const APPLE_LAB_KNOB_WIDTH : Double = 28.0
+
+pub const STRESS_ROW_COUNT : Int32 = 5200
+
+pub fn accordion_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn all_apple_lab_routes() -> Array[AppleLabRoute]
+
+pub fn all_categories() -> Array[Category]
+
+pub fn all_deep_pages() -> Array[DeepPage]
+
+pub fn all_demos() -> Array[DemoEntry]
+
+pub fn all_top_groups() -> Array[TopGroup]
+
+pub fn animations_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn app() -> @Ui.ViewNode[Unit, @Ui.NoEnv]
+
+pub fn app_locale() -> L10nCatalog
+
+pub fn app_locale_code() -> String
+
+pub fn app_locale_direction() -> TextDirection
+
+pub fn app_locale_epoch() -> Int32
+
+pub fn app_locale_rtl() -> Bool
+
+pub fn app_locale_signal() -> @Reactive.Signal[L10nCatalog]
+
+pub fn app_preset(dark_mode? : Bool, design_id? : String, initial_demo? : String, demo_open? : String) -> @Ui.ViewNode[Unit, @Ui.NoEnv]
+
+pub fn apple_lab_comp() -> @Ui.UiComp[Unit, AppleLabModel, AppleLabMsg, @Ui.NoEnv]
+
+pub fn apple_lab_route_label(AppleLabRoute) -> String
+
+pub fn apple_lab_route_path(AppleLabRoute) -> String
+
+pub fn apple_platform_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn avatar_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn block_editor_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn build_apple_lab_catalog() -> Map[(String, String), Map[String, String]]
+
+pub fn build_selection_shape(ArrayView[TextFrame], max_radius? : Double) -> Array[SelectionPolygon]
+
+pub fn build_styled_copy_payload(String, Array[StyledTextRun]) -> ClipboardPayload
+
+pub fn button_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn canvas_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn carousel_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn catalog_entries() -> Array[Entry]
+
+pub fn category_from_name(String) -> Category?
+
+pub fn category_name(Category) -> String
+
+pub fn chat_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn clamp_apple_knob_offset(Double, Double, Double) -> Double
+
+pub fn collapsible_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn collapsing_header_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn color_picker_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn command_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn conformance_app() -> @Ui.ViewNode[Unit, @Ui.NoEnv]
+
+pub fn count_in_category(Category?) -> Int32
+
+pub fn data_table_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn date_picker_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn deep_page_id_for_demo(String) -> String?
+
+pub fn deep_page_view(DeepPage, PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn deep_pages_in_group(TopGroup) -> Array[DeepPage]
+
+pub fn demo_status_label(DemoStatus) -> String
+
+pub fn demos_in_group(TopGroup) -> Array[DemoEntry]
+
+pub fn diff_view_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn dock_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn editor_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn emoji_picker_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn empty_state_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn entries_for_ids(Array[String]) -> Array[Entry]
+
+pub fn filter_deep_pages(String) -> Array[DeepPage]
+
+pub fn filter_demos(String) -> Array[DemoEntry]
+
+pub fn filter_entries(Category?, String) -> Array[Entry]
+
+pub fn find_deep_page(String) -> DeepPage?
+
+pub fn find_demo(String) -> DemoEntry?
+
+pub fn find_entry(String) -> Entry?
+
+pub fn gallery_Bench_placeholder_ready() -> Bool
+
+pub fn gallery_ImageViewer_placeholder_ready() -> Bool
+
+pub fn gallery_NodeViewDemo_placeholder_ready() -> Bool
+
+pub fn gallery_OverlayUi_placeholder_ready() -> Bool
+
+pub fn gallery_RichEditorLink_placeholder_ready() -> Bool
+
+pub fn gallery_RichEditorUi_placeholder_ready() -> Bool
+
+pub fn gallery_StandardActions_placeholder_ready() -> Bool
+
+pub fn gallery_StandardWebSockets_placeholder_ready() -> Bool
+
+pub fn gallery_app() -> @Ui.ViewNode[Unit, @Ui.NoEnv]
+
+pub fn[Msg] gallery_body_block(Array[@Ui.ViewNode[Msg, @Ui.NoEnv]], id? : String) -> @Ui.ViewNode[Msg, @Ui.NoEnv]
+
+pub fn[Msg] gallery_card(String, String, Array[@Ui.ViewNode[Msg, @Ui.NoEnv]], id? : String, full_width? : Bool, hug? : Bool, wide? : Bool) -> @Ui.ViewNode[Msg, @Ui.NoEnv]
+
+pub fn gallery_chrome_ready() -> Bool
+
+pub fn[Msg] gallery_demo_page(String, String, String, Array[@Ui.ViewNode[Msg, @Ui.NoEnv]], id? : String) -> @Ui.ViewNode[Msg, @Ui.NoEnv]
+
+pub fn[Msg] gallery_gap_page(String, String, String) -> @Ui.ViewNode[Msg, @Ui.NoEnv]
+
+pub fn gallery_icon_name(String) -> String
+
+pub fn gallery_slot_DataTable_note() -> String
+
+pub fn gallery_slot_Editor_note() -> String
+
+pub fn gallery_slot_Global_shortcut_note() -> String
+
+pub fn gallery_slot_Keyboard_note() -> String
+
+pub fn gallery_slot_Notifications_note() -> String
+
+pub fn gallery_slot_Patterns_note() -> String
+
+pub fn gallery_slot_RichEditor_note() -> String
+
+pub fn gallery_slot_Shader_note() -> String
+
+pub fn gallery_slot_Sound_note() -> String
+
+pub fn gallery_slot_SplitView_note() -> String
+
+pub fn gallery_slot_Storage_note() -> String
+
+pub fn gallery_slot_Terminal_note() -> String
+
+pub fn gallery_slot_Tray_note() -> String
+
+pub fn gallery_slot_Tree_note() -> String
+
+pub fn gallery_slot_URL_scheme_note() -> String
+
+pub fn gallery_slot_Updater_note() -> String
+
+pub fn gallery_slot_Windows_note() -> String
+
+pub fn gallery_title_text() -> String
+
+pub fn gallery_toast_placeholder() -> String
+
+pub fn gestures_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn hover_card_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn hud_overlay(PlaygroundModel) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn image_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn initial_apple_lab_model() -> AppleLabModel
+
+pub fn initial_playground_model() -> PlaygroundModel
+
+pub fn input_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn is_conformance_mode() -> Bool
+
+pub fn is_nav_heading_id(String) -> Bool
+
+pub fn is_stress_mode() -> Bool
+
+pub fn keyboard_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn l10n_key_hash(String) -> UInt64
+
+pub fn l10n_t(String) -> String
+
+pub fn l10n_t_fmt(String, Array[(String, String)]) -> String
+
+pub fn l10n_t_plural(String, Int32) -> String
+
+pub fn link_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn list_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn menu_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn nav_item_id(String, String) -> String
+
+pub fn nav_stack_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn number_input_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn object_inspector_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn on_app_locale_change((L10nCatalog) -> Unit) -> Unit
+
+pub fn otp_input_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn overlays_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn pagination_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn patterns_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn photos_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn physics_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn playground_comp() -> @Ui.UiComp[Unit, PlaygroundModel, PlaygroundMsg, @Ui.NoEnv]
+
+pub fn playground_comp_with(dark_mode? : Bool, design_id? : String, initial_demo? : String, demo_open? : String, settings_open? : Bool) -> @Ui.UiComp[Unit, PlaygroundModel, PlaygroundMsg, @Ui.NoEnv]
+
+pub fn playground_locale_catalog(String) -> L10nCatalog
+
+pub fn playground_locale_catalog_dir(String, String) -> L10nCatalog
+
+pub fn plot_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn popover_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn progress_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn read_hud_snapshot(PlaygroundModel) -> HudSnapshot
+
+pub fn reset_ambient_locale_state() -> Unit
+
+pub fn resizable_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn resolve_boot_dark() -> Bool
+
+pub fn resolve_boot_demo() -> String
+
+pub fn resolve_boot_design() -> String
+
+pub fn resolve_boot_settings() -> Bool
+
+pub fn resolve_plural_category(String, Int32) -> PluralCategory
+
+pub fn rich_editor_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn scroll_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn select_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn set_app_locale(L10nCatalog) -> Unit
+
+pub fn sheet_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn slider_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn specimen_lab_view(Entry, PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]?
+
+pub fn specimen_pro_view(Entry, PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn specimen_view(Entry, PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit, embed? : Bool) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn split_view_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn standard_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn stocks_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn storage_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn stress_app(row_count? : Int32) -> @Ui.ViewNode[Unit, @Ui.NoEnv]
+
+pub fn styles_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn switch_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn system_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn tabs_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn tailwind_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn terminal_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn text_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn text_view_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn toast_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn toggle_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn toolbar_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn tooltip_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn top_group_name(TopGroup) -> String
+
+pub fn translate_apple_lab(Map[(String, String), Map[String, String]], String, String, vars? : Map[String, String], count? : Int32?) -> String
+
+pub fn tree_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn try_core_extra_view(String, PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]?
+
+pub fn try_verify_engine_view(String, PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]?
+
+pub fn try_verify_events_view(String, PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]?
+
+pub fn[Msg] ui_builder(String, String, String) -> @Ui.ViewBuilder[Msg, @Ui.NoEnv]
+
+pub fn[Msg] ui_image(String, class? : String, id? : String) -> @Ui.ViewNode[Msg, @Ui.NoEnv]
+
+pub fn[Msg] ui_input(value? : String, placeholder? : String, class? : String, on_input? : ((String) -> Unit)?, on_submit? : ((String) -> Unit)?, id? : String) -> @Ui.ViewNode[Msg, @Ui.NoEnv]
+
+pub fn[Msg] ui_pressable(class? : String, on_click? : (() -> Unit)?, children? : Array[@Ui.ViewNode[Msg, @Ui.NoEnv]], id? : String) -> @Ui.ViewNode[Msg, @Ui.NoEnv]
+
+pub fn[Msg] ui_ready_gate(() -> Bool, () -> @Ui.ViewNode[Msg, @Ui.NoEnv], fallback? : (() -> @Ui.ViewNode[Msg, @Ui.NoEnv])?, timeout_ms? : Double, handle? : ReadyGateHandle?, on_timeout? : (() -> Unit)?, class? : String, tag? : String) -> @Ui.ViewNode[Msg, @Ui.NoEnv]
+
+pub fn ui_set_viewport_size(Double, Double) -> Unit
+
+pub fn ui_viewport_size() -> (Double, Double)
+
+pub fn ui_viewport_size_class(compact_max? : Double, expanded_min? : Double) -> SizeClass
+
+pub fn[T, K, Msg] ui_virtual_list(() -> Array[T], key~ : (T) -> K, estimated_row_height? : Double, viewport_height? : () -> Double, scroll_offset? : () -> Double, overscan? : Double, class? : String, id? : String, render~ : (T, Int32) -> @Ui.ViewNode[Msg, @Ui.NoEnv]) -> @Ui.ViewNode[Msg, @Ui.NoEnv]
+
+pub fn update_apple_lab(@Ui.UpdateCtx[Unit, AppleLabModel, AppleLabMsg, @Ui.NoEnv], AppleLabMsg) -> @Ui.UpdateStep[AppleLabModel, AppleLabMsg, @Ui.NoEnv]
+
+pub fn update_playground(@Ui.UpdateCtx[Unit, PlaygroundModel, PlaygroundMsg, @Ui.NoEnv], PlaygroundMsg) -> @Ui.UpdateStep[PlaygroundModel, PlaygroundMsg, @Ui.NoEnv]
+
+pub fn video_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn view_apple_lab(AppleLabModel, (AppleLabMsg) -> Unit) -> @Ui.ViewNode[AppleLabMsg, @Ui.NoEnv]
+
+pub fn view_playground(PlaygroundModel, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn webview_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]
+
+pub fn word_range_in(String, Int32) -> (Int32, Int32)
+
+pub fn word_range_with_options(String, Int32, select_whole? : Bool, link_ranges? : Array[(Int32, Int32)]) -> (Int32, Int32)
+
+// Errors
+
+// Types and methods
+pub struct AppleHostCountsStore {
+  sandbox : @Fs.FileSandbox
+  mut file_value : String
+  mut db_count : Int32
+}
+pub fn AppleHostCountsStore::increment(Self) -> Unit
+pub fn AppleHostCountsStore::new() -> Self
+
+pub(all) struct AppleLabModel {
+  stack : Array[AppleLabRoute]
+  scheme : @StyleTheme.ColorScheme
+  lang : String
+  knob_x : Double
+  counts : AppleHostCountsStore
+  privacy_mic : Bool
+  privacy_camera : Bool
+  observe_events : Array[String]
+  defaults_prefix : String
+  catalog : Map[(String, String), Map[String, String]]
+}
+pub fn AppleLabModel::can_pop(Self) -> Bool
+pub fn AppleLabModel::current_route(Self) -> AppleLabRoute
+
+pub(all) enum AppleLabMsg {
+  Navigate(AppleLabRoute)
+  PopRoute
+  SetScheme(@StyleTheme.ColorScheme)
+  SetLanguage(String)
+  DragKnob(Double)
+  IncrementHostCount
+  ResetDefaults
+  TogglePrivacyPermission(String)
+  RecordObserve(String)
+}
+
+#derive(Eq)
+pub(all) enum AppleLabRoute {
+  Actions
+  Appearance
+  Privacy
+  Observe
+  Defaults
+  Host
+  HostDetail
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Category {
+  Primitives
+  Actions
+  Inputs
+  Navigation
+  Overlays
+  Data
+  Documents
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ClipboardPayload {
+  plain : String
+  markdown : String?
+  html : String?
+  rtf : String?
+  fidelity : CopyFidelity
+}
+pub fn ClipboardPayload::best_content(Self, CopyFidelity) -> (CopyFidelity, String)
+pub fn ClipboardPayload::from_tiers(String, markdown? : String?, html? : String?, rtf? : String?) -> Self
+pub fn ClipboardPayload::plain_only(String) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum CopyFidelity {
+  PlainText
+  Markdown
+  RichHtml
+  RichRtf
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CopySpanStyle {
+  bold : Bool
+  italic : Bool
+  underline : Bool
+  strikethrough : Bool
+  code : Bool
+  link : String?
+}
+pub fn CopySpanStyle::is_plain(Self) -> Bool
+pub fn CopySpanStyle::plain() -> Self
+
+pub(all) struct DeepPage {
+  id : String
+  name : String
+  group : TopGroup
+  summary : String
+  badge : String
+}
+
+pub(all) struct DemoEntry {
+  id : String
+  name : String
+  detail : String
+  group : TopGroup
+  part : String
+  icon : String
+  status : DemoStatus
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DemoStatus {
+  Ready
+  Partial
+  Gap
+}
+
+pub(all) struct Entry {
+  id : String
+  name : String
+  category : Category
+  summary : String
+}
+
+pub(all) struct HudSnapshot {
+  topo_slots : Int32
+  active_nodes : Int32
+  evaluations : Int64
+  cache_hits : Int64
+  dirtyings : Int64
+  cleanings : Int64
+  disposals : Int64
+  theme_label : String
+  dir_label : String
+  event_count : Int32
+}
+
+pub struct L10nCatalog {
+  locale : String
+  fallback_locale : String
+  direction : TextDirection
+  // private fields
+}
+pub fn L10nCatalog::direction(Self) -> TextDirection
+pub fn L10nCatalog::empty(locale? : String) -> Self
+pub fn L10nCatalog::entry_count(Self) -> Int32
+pub fn L10nCatalog::fallback_locale(Self) -> String
+pub fn L10nCatalog::is_rtl(Self) -> Bool
+pub fn L10nCatalog::locale(Self) -> String
+pub fn L10nCatalog::lookup_hash_opt(Self, UInt64, String) -> String?
+pub fn L10nCatalog::lookup_opt(Self, String) -> String?
+pub fn L10nCatalog::new(String, Array[(String, String)], fallback_locale? : String, fallback? : Array[(String, String)], english? : Array[(String, String)], direction? : TextDirection?) -> Self
+pub fn L10nCatalog::t(Self, String) -> String
+pub fn L10nCatalog::t_fmt(Self, String, Array[(String, String)]) -> String
+pub fn L10nCatalog::t_hash(Self, UInt64, String) -> String
+pub fn L10nCatalog::t_hash_only(Self, UInt64, fallback_key? : String) -> String
+pub fn L10nCatalog::t_plural(Self, String, Int32) -> String
+pub impl Eq for L10nCatalog
+
+pub(all) struct LabState {
+  caps_status : @Reactive.Signal[String]
+  sandbox_status : @Reactive.Signal[String]
+  http_url : @Reactive.Signal[String]
+  http_status : @Reactive.Signal[String]
+  sandbox : @Fs.FileSandbox
+  lab_form : @Form.Form
+  note_field : @Form.Field[String]
+  form_status : @Reactive.Signal[String]
+  spring_val : @Reactive.Signal[Double]
+  spring_target : @Reactive.Signal[Double]
+  show_docs : @Reactive.Signal[Bool]
+  sel_input : @Reactive.Signal[String]
+  sel_range : @Reactive.Signal[String]
+  submit_status : @Reactive.Signal[String]
+  task_filter : @Reactive.Signal[Int32]
+  tasks : @Reactive.Signal[Array[LabTaskItem]]
+}
+pub fn LabState::new() -> Self
+pub fn LabState::run_env_probes(Self) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LabTaskItem {
+  title : String
+  done : Bool
+}
+
+pub(all) struct PlaygroundModel {
+  selected_demo : String
+  query : String
+  dark_mode : Bool
+  hud_visible : Bool
+  sig_hud_visible : @Reactive.Signal[Bool]
+  sig_settings_open : @Reactive.Signal[Bool]
+  design_id : String
+  sig_design : @Reactive.Signal[String]
+  locale_id : String
+  sig_locale : @Reactive.Signal[String]
+  dir_id : String
+  sig_dir : @Reactive.Signal[String]
+  palette_id : String
+  sig_palette : @Reactive.Signal[String]
+  mut stepper_val : Int32
+  mut switch_on : Bool
+  modal_open : Bool
+  active_tab : Int32
+  draft_note : String
+  events : Array[String]
+  sig_events : @Reactive.Signal[Array[String]]
+  sig_chip : @Reactive.Signal[Bool]
+  sig_select_open : @Reactive.Signal[Bool]
+  sig_popup_idx : @Reactive.Signal[Int32]
+  sig_switch : @Reactive.Signal[Bool]
+  sig_checkbox : @Reactive.Signal[Bool]
+  sig_radio : @Reactive.Signal[String]
+  sig_toggle_single : @Reactive.Signal[Array[String]]
+  sig_toggle_multi : @Reactive.Signal[Array[String]]
+  sig_page : @Reactive.Signal[Int32]
+  sig_tab : @Reactive.Signal[Int32]
+  sig_stepper : @Reactive.Signal[Int32]
+  sig_segmented : @Reactive.Signal[String]
+  sig_select : @Reactive.Signal[String]
+  sig_slider : @Reactive.Signal[Double]
+  sig_text_area : @Reactive.Signal[String]
+  sig_date : @Reactive.Signal[@UiKitBehaviors.CalDate]
+  sig_time : @Reactive.Signal[@UiKitBehaviors.TimeOfDay]
+  sig_color : @Reactive.Signal[UInt32]
+  sig_toast : @Reactive.Signal[Bool]
+  sig_menu : @Reactive.Signal[Bool]
+  sig_ctx_menu : @Reactive.Signal[Bool]
+  sig_popover : @Reactive.Signal[Bool]
+  sig_hover_card : @Reactive.Signal[Bool]
+  sig_tooltip : @Reactive.Signal[Bool]
+  sig_modal : @Reactive.Signal[Bool]
+  sig_cmd_open : @Reactive.Signal[Bool]
+  sig_shortcut_open : @Reactive.Signal[Bool]
+  sig_accordion : @Reactive.Signal[Bool]
+  sig_tree_sel : @Reactive.Signal[String?]
+  sig_tree_expanded : @Reactive.Signal[Array[String]]
+  sig_dock : @Reactive.Signal[@UiKitBehaviors.DockAreaState]
+  sig_split_px : @Reactive.Signal[Double]
+  sig_lazy_grid_cols : @Reactive.Signal[Int32]
+  sig_lazy_grid_scroll : @Reactive.Signal[Double]
+  sig_reorder_items : @Reactive.Signal[Array[String]]
+  form_field : @Form.Field[String]
+  combo_state : @UiKitBehaviors.ComboboxState
+  token_state : @UiKitBehaviors.ComboboxState
+  otp_state : @UiKitBehaviors.OtpState
+  cmd_state : @UiKitBehaviors.CommandPaletteState
+  sidebar_state : @UiKitBehaviors.SidebarShellState
+  nav_sidebar : @UiKitBehaviors.SidebarShellState
+  sig_nav_drawer : @Reactive.Signal[Bool]
+  table_cols : @UiKitBehaviors.TableColumns
+  table_sel : @UiKitBehaviors.TableSelectionState
+  rich_text_val : String
+  sig_obj_expanded : @Reactive.Signal[Array[String]]
+  sig_sheet_open : @Reactive.Signal[Bool]
+  sig_sheet_side : @Reactive.Signal[@UiKitReactive.SheetSide]
+  sig_alert_open : @Reactive.Signal[Bool]
+  sig_secure_val : @Reactive.Signal[String]
+  sig_number_val : @Reactive.Signal[Double]
+  sig_collapsible_open : @Reactive.Signal[Bool]
+  sig_carousel_idx : @Reactive.Signal[Int32]
+  sig_menubar_active : @Reactive.Signal[String]
+  sig_emoji_selected : @Reactive.Signal[String]
+  sig_terminal_lines : @Reactive.Signal[Array[@UiKitBehaviors.TerminalLine]]
+  rich_editor_ctrl : @UiKitEditor.RichEditorController
+  lab : LabState
+}
+pub fn PlaygroundModel::log_event(Self, String) -> Unit
+
+pub(all) enum PlaygroundMsg {
+  SelectDemo(String)
+  SetQuery(String)
+  ToggleTheme
+  ToggleHud
+  LogEvent(String)
+  StepCount(Int32)
+  SetStepper(Int32)
+  ToggleSwitch
+  ToggleModal(Bool)
+  SelectTab(Int32)
+  SetDraftNote(String)
+  ToggleToast(Bool)
+  ToggleCommandPalette(Bool)
+  ToggleShortcutSheet(Bool)
+  SetRichText(String)
+  SelectDesign(String)
+  SelectLocale(String)
+  SelectDir(String)
+  SelectPalette(String)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PluralCategory {
+  Zero
+  One
+  Other
+}
+pub fn PluralCategory::suffix(Self) -> String
+
+pub struct ReadyGateHandle {
+  // private fields
+}
+pub fn ReadyGateHandle::is_holding(Self) -> Bool
+pub fn ReadyGateHandle::mark_ready(Self) -> Bool
+pub fn ReadyGateHandle::new(timeout_ms? : Double) -> Self
+pub fn ReadyGateHandle::phase(Self) -> ReadyGatePhase
+pub fn ReadyGateHandle::tick(Self, Double) -> Bool
+pub fn ReadyGateHandle::timeout_ms(Self) -> Double
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ReadyGatePhase {
+  Pending
+  Ready
+  TimedOut
+}
+
+pub(all) struct SelectionCorner {
+  x : Double
+  y : Double
+}
+
+#derive(Eq)
+pub(all) enum SelectionGranularity {
+  Character
+  Word
+  Paragraph
+}
+
+pub struct SelectionModel {
+  mut anchor : TextPosition?
+  mut focus : TextPosition?
+  mut granularity : SelectionGranularity
+  mut anchor_unit : (TextPosition, TextPosition)?
+  mut keys : Array[Int32?]
+  // private fields
+}
+pub fn SelectionModel::bounds(Self) -> (TextPosition, TextPosition)?
+pub fn SelectionModel::clear(Self) -> Bool
+pub fn SelectionModel::copy_payload(Self, Array[SelectionTextEntry], runs_for? : ((SelectionSpan) -> Array[StyledTextRun])?) -> ClipboardPayload
+pub fn SelectionModel::drag(Self, Array[SelectionTextEntry], Double, Double) -> Bool
+pub fn SelectionModel::is_empty(Self) -> Bool
+pub fn SelectionModel::new() -> Self
+pub fn SelectionModel::press(Self, Array[SelectionTextEntry], Double, Double, clicks? : Int32, extend_sel? : Bool) -> Bool
+pub fn SelectionModel::ranges(Self, Array[SelectionTextEntry]) -> Array[SelectionSpan]
+pub fn SelectionModel::select_all(Self, Array[SelectionTextEntry]) -> Bool
+pub fn SelectionModel::selected_text(Self, Array[SelectionTextEntry]) -> String
+pub fn SelectionModel::selection_polygons(Self, Array[SelectionTextEntry], (SelectionSpan) -> Array[TextFrame], max_radius? : Double) -> Array[SelectionPolygon]
+pub fn SelectionModel::set_link_ranges(Self, Int32, Array[(Int32, Int32)]) -> Unit
+pub fn SelectionModel::set_select_whole(Self, Int32, Bool) -> Unit
+
+pub(all) struct SelectionPolygon {
+  corners : Array[SelectionCorner]
+}
+
+#derive(Eq)
+pub(all) struct SelectionSpan {
+  index : Int32
+  start : Int32
+  end : Int32
+}
+
+pub(all) struct SelectionTextEntry {
+  key : Int32
+  content : String
+  frame : TextFrame
+  offset_at : (Double, Double) -> Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SizeClass {
+  Compact
+  Medium
+  Expanded
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct StyledTextRun {
+  start : Int32
+  end : Int32
+  style : CopySpanStyle
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TextDirection {
+  Ltr
+  Rtl
+}
+pub fn TextDirection::from_locale(String) -> Self
+pub fn TextDirection::is_rtl(Self) -> Bool
+
+#derive(Eq)
+pub(all) struct TextFrame {
+  x : Double
+  y : Double
+  w : Double
+  h : Double
+}
+
+#derive(Eq)
+pub(all) struct TextPosition {
+  text : Int32
+  offset : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TopGroup {
+  Apps
+  Elements
+  Styling
+  Motion
+  Platform
+}
+
+// Type aliases
+
+// Traits

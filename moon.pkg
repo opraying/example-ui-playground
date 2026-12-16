@@ -1,0 +1,33 @@
+/// UI Playground gallery (files at package root).
+import {
+  "opraying/verx" @view,
+  "opraying/verx/base/state",
+  "opraying/verx/form",
+  "opraying/verx/i18n",
+  "opraying/verx/ui" @components,
+  "opraying/verx/navigation/router",
+  "opraying/verx/effect_ui",
+  "opraying/verx/macos",
+  "opraying/verx/native",
+  "opraying/verx/theme",
+  "opraying/verx/widgets/chart",
+  "opraying/verx/core",
+  "opraying/verx/widgets/editor",
+  "opraying/verx/icons",
+  "opraying/verx/style",
+  "opraying/caps/CapBundle" @caps,
+  "opraying/verx/capabilities/fs" @sandbox,
+  "moonbitlang/core/env",
+}
+
+import {
+  "opraying/verx/testing",
+} for "wbtest"
+
+pkgtype(kind: "executable")
+
+options(
+  link: { "js": { "format": "esm" } },
+)
+
+supported_targets = "native+js"

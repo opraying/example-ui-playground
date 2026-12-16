@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/example-ui-playground/stocks"
+
+// Values
+pub fn book_ready() -> Bool
+
+pub fn chart_ready() -> Bool
+
+pub fn detail_ready() -> Bool
+
+pub fn market_ready() -> Bool
+
+pub fn parts_ready() -> Bool
+
+pub fn tape_ready() -> Bool
+
+pub fn ticket_ready() -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
