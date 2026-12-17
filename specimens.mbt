@@ -377,16 +377,22 @@ pub fn specimen_view(
         )
       "switch" =>
         @view.vstack(class="gap-2 items-start", [
-          @components.switch_control(
-            "Notifications",
-            model.sig_switch,
-            on_change=Some(fn(next) {
-              if next != model.switch_on {
-                dispatch(ToggleSwitch)
-              }
-            }),
-            id="demo-kit-switch",
-          ),
+          // Ctx-mounted Switch: parts resolve from the active skin's design
+          // (`switch_control` pins the Default parts, so a skin's thumb/track
+          // overrides never applied and glass `bg-card` read as translucent).
+          @view.hstack(class="items-center gap-2.5 px-2 py-1 self-start", [
+            @components.switch(
+              ctx,
+              checked=model.sig_switch,
+              on_change=fn(next, _source) {
+                if next != model.switch_on {
+                  dispatch(ToggleSwitch)
+                }
+              },
+              testid="demo-kit-switch",
+            ),
+            @view.label("Notifications", class="text-sm text-foreground"),
+          ]),
           @view.dyn_label(
             fn() {
               if model.sig_switch.get() {
@@ -486,7 +492,7 @@ pub fn specimen_view(
                 )
             }
             @view.vstack(
-              class="w-full p-2.5 rounded-(--radius-control) bg-elevated border border-line gap-1",
+              class="w-full p-2.5 rounded-(--radius-panel) bg-elevated border border-line gap-1",
               [
                 @view.label(title, class="text-[12] font-bold text-label"),
                 @view.label(desc, class="text-[12] text-muted"),
@@ -551,7 +557,7 @@ pub fn specimen_view(
           ui_input(
             value=model.draft_note,
             placeholder="Ask Holt assistant anything...",
-            class="flex-1 min-h-[72] px-2.5 py-2 rounded-(--radius-control) bg-field border-(length:--border-w-control) border-input text-label text-[13] focus:border-accent",
+            class="flex-1 min-h-[72] px-2.5 py-2 rounded-(--radius-panel) bg-field border-(length:--border-w-control) border-input text-label text-[13] focus:border-accent",
             on_input=Some(fn(v) { dispatch(SetDraftNote(v)) }),
             on_submit=Some(fn(v) {
               dispatch(LogEvent("Sent: " + v))

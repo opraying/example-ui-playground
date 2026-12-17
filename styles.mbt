@@ -52,7 +52,7 @@ pub fn styles_demo_page(
         // 2. Numeric letter-spacing
         @view.vstack(
           testid="style-spec-tracking",
-          class="w-full gap-1.5 p-3.5 rounded-(--radius-control) bg-field border border-input",
+          class="w-full gap-1.5 p-3.5 rounded-(--radius-panel) bg-field border border-input",
           [
             @view.label(
               "tracking-[-0.2px] · Tight numeric letter-spacing (-0.2px)",

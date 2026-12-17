@@ -185,10 +185,33 @@ fn playground_semantic_palette(
   fallback : @theme.SemanticPalette,
   dark : Bool,
 ) -> @theme.SemanticPalette {
+  // Translucent material tokens (apple-hig glass: `line` = black @ 10%) are
+  // composited over the opaque canvas; dropping the alpha byte would turn
+  // them into solid black/white palette slots.
+  fn flatten(rgba : UInt32, under : UInt32) -> UInt32 {
+    let a = (rgba & 0xFFU).reinterpret_as_int()
+    if a >= 255 {
+      return (rgba >> 8) & 0xFFFFFFU
+    }
+    fn ch(c : UInt32, shift : Int32) -> Int32 {
+      ((c >> shift) & 0xFFU).reinterpret_as_int()
+    }
+    fn mix(src : Int32, dst : Int32, a : Int32) -> UInt32 {
+      ((src * a + dst * (255 - a) + 127) / 255).reinterpret_as_uint()
+    }
+    (mix(ch(rgba, 24), ch(under, 16), a) << 16) |
+    (mix(ch(rgba, 16), ch(under, 8), a) << 8) |
+    mix(ch(rgba, 8), ch(under, 0), a)
+  }
+  let base : UInt32 = if dark { 0x000000U } else { 0xFFFFFFU }
+  let under = match spec.resolve_color("background", dark~) {
+    Some(c) => flatten(c, base)
+    None => fallback.canvas
+  }
   fn pick(names : Array[String], fb : UInt32) -> UInt32 {
     for n in names {
       match spec.resolve_color(n, dark~) {
-        Some(c) => return (c >> 8) & 0xFFFFFFU
+        Some(c) => return flatten(c, under)
         None => ()
       }
     }
