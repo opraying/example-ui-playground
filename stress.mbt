@@ -391,6 +391,7 @@ pub fn stress_app(
                             estimated_row_height=68.0,
                             viewport_height=fn() { sig_viewport_h.get() },
                             scroll_offset=fn() { sig_scroll_y.get() },
+                            on_scroll=Some(fn(y) { ignore(sig_scroll_y.set(y)) }),
                             overscan=1.5,
                             class="w-full flex-1 bg-background",
                             id="stress-virtual-list",

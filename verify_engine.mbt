@@ -342,6 +342,7 @@ fn verify_lists_scale_view(
               estimated_row_height=34.0,
               viewport_height=fn() { 280.0 },
               scroll_offset=fn() { sig_scroll_y.get() },
+              on_scroll=Some(fn(y) { ignore(sig_scroll_y.set(y)) }),
               overscan=2.0,
               class="w-full h-[280px] min-h-[280px] rounded-(--radius-control) border border-line bg-canvas",
               id="ve-scale-vlist",
