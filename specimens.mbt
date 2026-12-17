@@ -578,17 +578,33 @@ pub fn specimen_view(
           ),
         ])
       "slider" =>
-        @components.slider_bar(
-          "Volume",
-          model.sig_slider,
-          min=0.0,
-          max=100.0,
-          step=5.0,
-          on_change=Some(fn(v) {
-            dispatch(LogEvent("Slider: \{v.round().to_int()}"))
-          }),
-          id="demo-slider",
-        )
+        // Styled (skin-drawn) and System (native, skin-tinted) realizations
+        // share one signal: mixing them stays in sync.
+        @view.vstack(class="gap-2", [
+          @components.slider_bar(
+            "Volume",
+            model.sig_slider,
+            min=0.0,
+            max=100.0,
+            step=5.0,
+            on_change=Some(fn(v) {
+              dispatch(LogEvent("Slider: \{v.round().to_int()}"))
+            }),
+            id="demo-slider",
+          ),
+          @components.slider_bar(
+            "Native",
+            model.sig_slider,
+            min=0.0,
+            max=100.0,
+            step=5.0,
+            native=true,
+            on_change=Some(fn(v) {
+              dispatch(LogEvent("Native slider: \{v.round().to_int()}"))
+            }),
+            id="demo-slider-native",
+          ),
+        ])
       "search" =>
         @view.hstack(class="w-full max-w-[360] gap-2 items-center", [
           ui_input(
