@@ -261,18 +261,47 @@ pub fn select_demo_page(
   pal : @theme.SemanticPalette,
   dispatch : (PlaygroundMsg) -> Unit,
 ) -> @view.ViewNode[PlaygroundMsg, @view.NoEnv] {
-  kit_cards_page(
+  fn embed(id : String) -> @view.ViewNode[PlaygroundMsg, @view.NoEnv] {
+    match find_entry(id) {
+      Some(e) => specimen_view(e, model, pal, dispatch, embed=true)
+      None => @view.label(id + " missing", class="text-[12] text-muted")
+    }
+  }
+  gallery_demo_page(
     "Elements",
     "Select",
     "Grouped select and combobox",
     [
-      ("select-card", "Select", "Grouped dropdown", "select"),
-      ("combobox-card", "Combobox", "Filterable tokens", "combobox"),
+      gallery_card(
+        "Select",
+        "Grouped dropdown",
+        [embed("select")],
+        id="select-card",
+        hug=true,
+      ),
+      gallery_card(
+        "Combobox",
+        "Filterable dropdown",
+        [embed("combobox")],
+        id="combobox-card",
+        hug=true,
+      ),
+      gallery_card(
+        "Token field",
+        "Multi-select tag chips",
+        [
+          @components.token_field(
+            model.token_state,
+            placeholder="Add tags...",
+            palette=Some(pal),
+            id="demo-token-field",
+          ),
+        ],
+        id="token-field-card",
+        hug=true,
+      ),
     ],
-    model,
-    pal,
-    dispatch,
-    page_id="select-demo-page",
+    id="select-demo-page",
   )
 }
 

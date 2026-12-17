@@ -139,6 +139,8 @@ fn playground_design_with_palette(
   }
   let norm_pal = palette_id.trim().to_owned().to_lower()
   if (
+      skin == "shadcn" ||
+      skin == "8bit" ||
       skin == "cartridge" ||
       skin == "tokyo90s" ||
       skin == "material3" ||
@@ -173,6 +175,42 @@ fn playground_design_with_palette(
       ]),
     ),
   })
+}
+
+///|
+/// Resolve `SemanticPalette` directly from the active `DesignSystemSpec`
+/// light/dark token maps so custom skins (Shadcn, 8-bit, etc.) keep proper contrast.
+fn playground_semantic_palette(
+  spec : @style.DesignSystemSpec,
+  fallback : @theme.SemanticPalette,
+  dark : Bool,
+) -> @theme.SemanticPalette {
+  fn pick(names : Array[String], fb : UInt32) -> UInt32 {
+    for n in names {
+      match spec.resolve_color(n, dark~) {
+        Some(c) => return (c >> 8) & 0xFFFFFFU
+        None => ()
+      }
+    }
+    fb
+  }
+  {
+    canvas: pick(["background", "canvas"], fallback.canvas),
+    surface: pick(["card", "surface", "background"], fallback.surface),
+    panel: pick(["panel", "secondary", "elevated"], fallback.panel),
+    raised: pick(["elevated", "popover", "secondary"], fallback.raised),
+    label: pick(["foreground", "label"], fallback.label),
+    muted: pick(["muted-foreground", "muted"], fallback.muted),
+    accent: pick(["primary", "accent"], fallback.accent),
+    inactive_accent: pick(
+      ["inactive-accent", "muted-foreground"],
+      fallback.inactive_accent,
+    ),
+    on_accent: pick(["primary-foreground", "on-accent"], fallback.on_accent),
+    border: pick(["border", "line"], fallback.border),
+    danger: pick(["destructive", "danger"], fallback.danger),
+    success: pick(["success"], fallback.success),
+  }
 }
 
 ///|
@@ -676,7 +714,15 @@ pub fn view_playground(
       "8bit" | "tokyo90s" => Synth
       _ => Apple
     }
-    let pal = @theme.resolve_palette(family, scheme)
+    let active_design = playground_design_with_palette(
+      model.design_id,
+      model.palette_id,
+    )
+    let pal = playground_semantic_palette(
+      active_design,
+      @theme.resolve_palette(family, scheme),
+      model.dark_mode,
+    )
     let demos = filter_demos(model.query)
     let active = match find_demo(model.selected_demo) {
       Some(d) => d
@@ -952,9 +998,15 @@ pub fn view_playground(
 
     // min-h-0 so flex-1 Scroll shrinks and the footer does not cover the last rail items.
     // Distinctive Language / Direction / Skin footer stays fused below the rail.
+    let sidebar_bg = if model.design_id == "8bit" ||
+      model.design_id == "tokyo90s" {
+      "bg-elevated"
+    } else {
+      "bg-sidebar"
+    }
     let sidebar = @view.vstack(
       testid="gallery-sidebar",
-      class="w-[240] h-full shrink-0 border-r border-line bg-sidebar pt-10 pb-2 gap-0 overflow-hidden flex-col",
+      class="w-[240] h-full shrink-0 border-r border-line \{sidebar_bg} pt-10 pb-2 gap-0 overflow-hidden flex-col",
       [
         @view.hstack(
           class="items-center justify-between mb-2.5 px-3.5 shrink-0",
@@ -1294,7 +1346,11 @@ pub fn resolve_boot_dark() -> Bool {
     }
   }
   match @caps.env_var("HOLT_PLAYGROUND_DARK") {
-    Some(v) => v == "1" || v == "true" || v == "dark"
+    Some(v) => return v == "1" || v == "true" || v == "dark"
+    None => ()
+  }
+  match @caps.env_var("HOLT_THEME") {
+    Some(v) => v == "dark"
     None => false
   }
 }
@@ -1424,9 +1480,7 @@ pub fn app_preset(
 ///|
 let gallery_comp_singleton : Ref[
   @effect_ui.UiComp[Unit, PlaygroundModel, PlaygroundMsg, @effect_ui.NoEnv]?,
-] = {
-  val: None,
-}
+] = { val: None, }
 
 ///|
 pub fn gallery_app() -> @view.ViewNode[Unit, @view.NoEnv] {

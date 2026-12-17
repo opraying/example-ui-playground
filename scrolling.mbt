@@ -87,13 +87,13 @@ pub fn scroll_demo_page(
     "What we will not fake",
     [
       @view.vstack(class="gap-1.5 max-w-[36rem]", [
-        @view.label(
+        @view.paragraph(
           "Paging, snap, pinch-zoom, and prepend-preserve are host Scroll features.",
-          class="text-[12] text-muted",
+          class="text-[12] text-muted leading-snug",
         ),
-        @view.label(
+        @view.paragraph(
           "This page only mounts real native Scroll. No rubber-band / overscroll simulation.",
-          class="text-[12] text-muted",
+          class="text-[12] text-muted leading-snug",
         ),
       ]),
     ],

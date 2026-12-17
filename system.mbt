@@ -122,40 +122,22 @@ pub fn LabState::run_env_probes(self : LabState) -> Unit {
 }
 
 ///|
-fn make_lab_probe_rgba() -> (Int32, Int32, Bytes) {
-  let cw = 96
-  let ch = 36
-  let buf = FixedArray::make(cw * ch * 4, b'\x00')
-  for y in 0..<ch {
-    for x in 0..<cw {
-      let off = (y * cw + x) * 4
-      let bar1 = x >= 6 && x < 24 && y >= 14
-      let bar2 = x >= 32 && x < 50 && y >= 6
-      let bar3 = x >= 58 && x < 76 && y >= 10
-      if bar1 {
-        buf[off] = b'\x38'
-        buf[off + 1] = b'\xbd'
-        buf[off + 2] = b'\xf8'
-        buf[off + 3] = b'\xff'
-      } else if bar2 {
-        buf[off] = b'\x34'
-        buf[off + 1] = b'\xd3'
-        buf[off + 2] = b'\x99'
-        buf[off + 3] = b'\xff'
-      } else if bar3 {
-        buf[off] = b'\x81'
-        buf[off + 1] = b'\x8c'
-        buf[off + 2] = b'\xf8'
-        buf[off + 3] = b'\xff'
-      } else {
-        buf[off] = b'\x0f'
-        buf[off + 1] = b'\x17'
-        buf[off + 2] = b'\x2a'
-        buf[off + 3] = b'\xff'
-      }
-    }
-  }
-  (cw, ch, Bytes::from_array(buf[:]))
+fn make_lab_badge_batch() -> Bytes {
+  let b = @core.DrawBatchBuilder::new()
+  b.fill_circle(14.0, 14.0, 12.0, 0.31, 0.27, 0.9, a=1.0)
+  b.draw_line(8.0, 14.0, 12.0, 18.0, 2.5, 1.0, 1.0, 1.0, a=1.0)
+  b.draw_line(12.0, 18.0, 20.0, 10.0, 2.5, 1.0, 1.0, 1.0, a=1.0)
+  b.to_bytes()
+}
+
+///|
+fn make_lab_bars_batch() -> Bytes {
+  let b = @core.DrawBatchBuilder::new()
+  b.fill_rect(0.0, 0.0, 96.0, 36.0, 0.06, 0.09, 0.16, a=1.0)
+  b.fill_rect(6.0, 14.0, 18.0, 22.0, 0.22, 0.74, 0.97, a=1.0)
+  b.fill_rect(32.0, 6.0, 18.0, 30.0, 0.2, 0.83, 0.6, a=1.0)
+  b.fill_rect(58.0, 10.0, 18.0, 26.0, 0.51, 0.55, 0.97, a=1.0)
+  b.to_bytes()
 }
 
 ///|
@@ -277,35 +259,35 @@ pub fn specimen_lab_view(
         }),
       )
     }
-    "lab-media-probe" => {
-      let svg_badge = "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%2212%22%20fill%3D%22%234f46e5%22/%3E%3Cpath%20d%3D%22M8%2014l4%204%208-8%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22/%3E%3C/svg%3E"
+    "lab-media-probe" =>
       Some(
         @view.hstack(class="flex-row flex-wrap items-center gap-4 self-start", [
           @view.hstack(class="flex-row items-center gap-2", [
-            ui_image(svg_badge, class="w-7 h-7 shrink-0", id="lab-svg-badge"),
+            @components.drawing_batch_canvas(
+              make_lab_badge_batch(),
+              28.0,
+              28.0,
+              id="lab-svg-badge",
+            ),
             @view.label(
-              "Inline SVG Data URI",
+              "Vector Check Badge",
               class="text-[12] text-label font-medium",
             ),
           ]),
           @view.hstack(class="flex-row items-center gap-2", [
-            {
-              let _ = make_lab_probe_rgba()
-              @view.custom_view(
-                "canvas",
-                width=96.0,
-                height=36.0,
-                testid="lab-rgba-canvas",
-              )
-            },
+            @components.drawing_batch_canvas(
+              make_lab_bars_batch(),
+              96.0,
+              36.0,
+              id="lab-rgba-canvas",
+            ),
             @view.label(
-              "96×36 Raw RGBA Bars",
+              "96×36 Vector Bars",
               class="text-[12] text-label font-medium",
             ),
           ]),
         ]),
       )
-    }
     "lab-form-spring-docs" => {
       let validate_and_save = fn() {
         if !lab.lab_form.validate_all() {

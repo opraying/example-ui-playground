@@ -509,21 +509,20 @@ pub fn specimen_view(
           id="demo-select",
         )
       "combobox" =>
-        @view.vstack(class="gap-2", [
-          @components.combobox(
-            ctx,
-            state=model.combo_state,
-            placeholder="Filter framework...",
-            on_select=fn(v) { dispatch(LogEvent("Combo: " + v)) },
-            id="demo-combobox",
-          ),
-          @components.token_field(
-            model.token_state,
-            placeholder="Add tags...",
-            palette=Some(pal),
-            id="demo-token-field",
-          ),
-        ])
+        @components.combobox(
+          ctx,
+          state=model.combo_state,
+          placeholder="Filter framework...",
+          on_select=fn(v) { dispatch(LogEvent("Combo: " + v)) },
+          id="demo-combobox",
+        )
+      "token-field" =>
+        @components.token_field(
+          model.token_state,
+          placeholder="Add tags...",
+          palette=Some(pal),
+          id="demo-token-field",
+        )
       "field" =>
         @view.vstack(class="w-[320] max-w-full gap-2.5 self-start", [
           @components.form_text_input(

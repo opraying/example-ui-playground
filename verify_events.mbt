@@ -694,7 +694,7 @@ fn events_nesting_view(
               ]),
               ui_pressable(
                 id="ve-bubble-outer",
-                class="w-full p-2.5 rounded bg-canvas border border-line gap-2",
+                class="w-full p-2.5 rounded bg-canvas border border-line flex-col items-start gap-2",
                 on_click=Some(fn() {
                   ignore(sig_outer.update(fn(n) { n + 1 }))
                   ignore(sig_bubble_echo.set("Hit: Outer"))
@@ -703,11 +703,11 @@ fn events_nesting_view(
                 children=[
                   @view.label(
                     "Level 1 · Outer Container",
-                    class="text-[11px] font-semibold text-muted",
+                    class="text-[11px] font-semibold text-muted shrink-0",
                   ),
                   ui_pressable(
                     id="ve-bubble-mid",
-                    class="w-full p-2.5 rounded bg-elevated border border-line gap-2",
+                    class="w-full p-2.5 rounded bg-elevated border border-line flex-col items-start gap-2",
                     on_click=Some(fn() {
                       ignore(sig_mid.update(fn(n) { n + 1 }))
                       if !sig_stop_prop.peek() {

@@ -361,7 +361,7 @@ pub fn specimen_pro_view(
           subtitle="native+js",
           leading=[@components.badge(ctx, label="v0.10", tone="info")],
           trailing=[
-            @components.button(ctx, "Action", size="sm", variant="ghost", on_press=fn(
+            @components.button(ctx, "Action", size="sm", variant="secondary", on_press=fn(
               _,
             ) {
               dispatch(LogEvent("TitleBar action"))
@@ -370,23 +370,28 @@ pub fn specimen_pro_view(
           id="demo-title-bar",
         )
       "toolbar" =>
-        @components.toolbar_header(
-          "Workspace",
-          actions=[
-            {
-              id: "run",
-              label: "Run",
-              disabled: false,
-              on_press: fn() { dispatch(LogEvent("Toolbar: Run")) },
-            },
-            {
-              id: "build",
-              label: "Build",
-              disabled: false,
-              on_press: fn() { dispatch(LogEvent("Toolbar: Build")) },
-            },
+        @view.vstack(
+          class="w-[320] max-w-full rounded-(--radius-control) border border-line bg-card overflow-hidden",
+          [
+            @components.toolbar_header(
+              "Workspace",
+              actions=[
+                {
+                  id: "run",
+                  label: "Run",
+                  disabled: false,
+                  on_press: fn() { dispatch(LogEvent("Toolbar: Run")) },
+                },
+                {
+                  id: "build",
+                  label: "Build",
+                  disabled: false,
+                  on_press: fn() { dispatch(LogEvent("Toolbar: Build")) },
+                },
+              ],
+              id="demo-toolbar-header",
+            ),
           ],
-          id="demo-toolbar-header",
         )
       "sidebar-shell" =>
         @view.vstack(
@@ -614,7 +619,6 @@ pub fn specimen_pro_view(
             ]
           },
           selection=model.table_sel,
-          viewport_height=130.0,
           on_row_click=fn(idx, row) {
             dispatch(LogEvent("Row \{idx}: " + row.id))
           },
@@ -709,7 +713,7 @@ pub fn specimen_pro_view(
             @view.label("Line", class="text-[12] font-semibold text-label"),
             @chart.declarative_canvas(
               @chart.build_line_batch(
-                { x: 4.0, y: 4.0, w: 252.0, h: 88.0 },
+                { x: 4.0, y: 4.0, w: 252.0, h: 88.0, },
                 lx,
                 ly,
                 curve=@chart.CurveKind::Monotone,
@@ -724,7 +728,7 @@ pub fn specimen_pro_view(
             @view.label("Area", class="text-[12] font-semibold text-label"),
             @chart.declarative_canvas(
               @chart.build_area_batch(
-                { x: 4.0, y: 4.0, w: 252.0, h: 88.0 },
+                { x: 4.0, y: 4.0, w: 252.0, h: 88.0, },
                 ax,
                 None,
                 ay,
@@ -740,10 +744,7 @@ pub fn specimen_pro_view(
       }
       "pie-chart" => {
         let dp = @chart.default_palette()
-        let slices = @chart.pie_layout(
-          [58.0, 28.0, 14.0],
-          [dp[0], dp[1], dp[2]],
-        )
+        let slices = @chart.pie_layout([58.0, 28.0, 14.0], [dp[0], dp[1], dp[2]])
         @chart.declarative_canvas(
           @chart.build_pie_batch(48.0, 48.0, 20.0, 44.0, slices),
           96.0,

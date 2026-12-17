@@ -257,12 +257,12 @@ test "example-ui-playground switches between default, shadcn, and 8bit design sy
 
   rt.dispatch(SelectDesign("8bit"))
   assert_eq(rt.current_model().design_id, "8bit")
-  assert_eq(@theme.app_design_system().name, "8bit-indigo")
+  assert_eq(@theme.app_design_system().name, "@ui-kit/8bit")
   assert_eq(@theme.app_design_system().resolve_number("radius-card"), Some(0.0))
 
   rt.dispatch(SelectDesign("shadcn"))
   assert_eq(rt.current_model().design_id, "shadcn")
-  assert_eq(@theme.app_design_system().name, "shadcn-indigo")
+  assert_eq(@theme.app_design_system().name, "@ui-kit/shadcn")
   assert_eq(
     @theme.app_design_system().resolve_number("radius-control"),
     Some(6.0),
@@ -286,19 +286,19 @@ test "ThemeController snapshot in Layout never clobbers dark mode or design syst
     playground_comp_with(dark_mode=true, design_id="shadcn"),
   )
   assert_true(@theme.app_appearance_dark())
-  assert_eq(@theme.app_design_system().name, "shadcn-indigo")
+  assert_eq(@theme.app_design_system().name, "@ui-kit/shadcn")
 
   // Visit Toolbar, SplitView, and Button gallery pages
   assert_true(engine.click("nav-toolbar"))
   assert_true(@theme.app_appearance_dark())
-  assert_eq(@theme.app_design_system().name, "shadcn-indigo")
+  assert_eq(@theme.app_design_system().name, "@ui-kit/shadcn")
   assert_true(engine.click("nav-split-view"))
   assert_true(@theme.app_appearance_dark())
-  assert_eq(@theme.app_design_system().name, "shadcn-indigo")
+  assert_eq(@theme.app_design_system().name, "@ui-kit/shadcn")
 
   assert_true(engine.click("nav-button"))
   assert_true(@theme.app_appearance_dark())
-  assert_eq(@theme.app_design_system().name, "shadcn-indigo")
+  assert_eq(@theme.app_design_system().name, "@ui-kit/shadcn")
   rt.unmount()
 }
 

@@ -128,7 +128,7 @@ pub fn nav_stack_demo_page(
       gallery_card(
         "Stack navigator",
         "nav_stack + @router.Router push / pop / pop_to_root",
-        [@view.vstack(height=320.0, [shell])],
+        [@view.vstack(height=180.0, [shell])],
         id="nav-stack-card",
         wide=true,
       ),

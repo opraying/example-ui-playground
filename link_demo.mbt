@@ -12,22 +12,24 @@ pub fn link_demo_page(
       "In a paragraph",
       "Each link an inline box of the text, on its baseline",
       [
-        @view.hstack(class="flex-wrap items-center gap-1", [
-          @view.label("Read the ", class="text-sm text-label"),
+        @view.hstack(class="flex-wrap items-center gap-0", [
+          @view.label("Read the", class="text-sm text-label"),
           @components.link_view(
             ctx,
             "Inline Guide",
             href="#guide",
             kind="inline",
+            class="px-0.5 ml-1",
             on_press=fn() { dispatch(LogEvent("Link: Inline Guide")) },
             testid="link-demo-inline",
           ),
-          @view.label(" then open ", class="text-sm text-label"),
+          @view.label(", then open", class="text-sm text-label"),
           @components.link_view(
             ctx,
             "Settings",
             href="/settings",
             kind="route",
+            class="px-0.5 ml-1",
             on_press=fn() { dispatch(LogEvent("Link: Settings")) },
             testid="link-demo-settings-inline",
           ),

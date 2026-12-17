@@ -36,7 +36,7 @@ pub fn styles_demo_page(
           ),
           @view.vstack(
             testid="style-spec-grad-theme",
-            class="px-3.5 py-2.5 rounded-lg border border-line bg-linear-to-r from-surface via-accent/20 to-elevated",
+            class="px-3.5 py-2.5 rounded-lg border border-line bg-surface bg-linear-to-r from-surface via-accent/25 to-elevated",
             [
               @view.label(
                 "Theme-aware gradient stops",
