@@ -38,7 +38,12 @@ pub fn text_view_demo_page(
       gallery_card(
         "Code view",
         "Monospace source",
-        [embed("code-view")],
+        [
+          @view.vstack(
+            class="w-[400] max-w-full rounded-lg border border-line overflow-hidden",
+            [embed("code-view")],
+          ),
+        ],
         id="text-view-card-code",
         wide=true,
       ),

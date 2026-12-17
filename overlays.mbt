@@ -789,6 +789,7 @@ pub fn specimen_pro_view(
           "let target = \"hermes\"\nlet mode = \"legacy\"",
           "let target = \"native+js\"\nlet mode = \"pure-mbt\"",
           palette=Some(pal),
+          dark=model.dark_mode,
           id="demo-diff-view",
         )
       "markdown-view" =>
@@ -823,16 +824,18 @@ pub fn specimen_pro_view(
           ),
         ])
       "rich-editor-viewport" =>
-        @editor.rich_editor_viewport(
-          model.rich_editor_ctrl,
-          viewport_width=420.0,
-          viewport_height=160.0,
-          on_change=Some(fn(md) {
-            dispatch(LogEvent("RichVP len: \{md.length()}"))
-          }),
-          palette=Some(pal),
-          id="demo-rich-editor-viewport",
-        )
+        @view.vstack(class="w-[440] max-w-full", [
+          @editor.rich_editor_viewport(
+            model.rich_editor_ctrl,
+            viewport_width=420.0,
+            viewport_height=160.0,
+            on_change=Some(fn(md) {
+              dispatch(LogEvent("RichVP len: \{md.length()}"))
+            }),
+            palette=Some(pal),
+            id="demo-rich-editor-viewport",
+          ),
+        ])
       "macos-glass" =>
         // Native AppKit glass only — tinted well is a backdrop, not fake glass.
         // Groups stay role-labeled; spacing tightened vs the prior dump feel.
