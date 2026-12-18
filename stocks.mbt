@@ -156,7 +156,7 @@ pub fn stocks_demo_page(
                 @view.label("Line", class="text-[11] font-semibold text-muted"),
                 @chart.declarative_canvas(
                   @chart.build_line_batch(
-                    { x: 4.0, y: 4.0, w: 272.0, h: 102.0 },
+                    { x: 4.0, y: 4.0, w: 272.0, h: 102.0, },
                     nx,
                     ny,
                     curve=@chart.CurveKind::Monotone,
@@ -171,7 +171,7 @@ pub fn stocks_demo_page(
                 @view.label("Area", class="text-[11] font-semibold text-muted"),
                 @chart.declarative_canvas(
                   @chart.build_area_batch(
-                    { x: 4.0, y: 4.0, w: 272.0, h: 102.0 },
+                    { x: 4.0, y: 4.0, w: 272.0, h: 102.0, },
                     nx,
                     None,
                     ny,

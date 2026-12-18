@@ -91,12 +91,7 @@ pub fn photos_demo_page(
                 @view.vstack(
                   testid="photos-tile-\{n}",
                   class="w-full h-full rounded-[8] border border-line items-center justify-center bg-[#\{hue}]",
-                  [
-                    @view.label(
-                      label,
-                      class="text-[20] font-bold text-white",
-                    ),
-                  ],
+                  [@view.label(label, class="text-[20] font-bold text-white")],
                 )
               },
               config=@components.LazyGridConfig::new(

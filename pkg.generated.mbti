@@ -4,11 +4,11 @@ package "opraying/example-ui-playground"
 import {
   "moonbitlang/core/debug",
   "opraying/caps/Fs",
+  "opraying/editor/EditorCore",
   "opraying/holt/Form",
   "opraying/holt/StyleTheme",
   "opraying/reactive/Reactive",
   "opraying/ui-kit/UiKitBehaviors",
-  "opraying/ui-kit/UiKitEditor",
   "opraying/ui-kit/UiKitReactive",
   "opraying/ui-kit/UiKitSkinCore",
   "opraying/ui/Ui",
@@ -369,7 +369,7 @@ pub fn ui_viewport_size() -> (Double, Double)
 
 pub fn ui_viewport_size_class(compact_max? : Double, expanded_min? : Double) -> SizeClass
 
-pub fn[T, K, Msg] ui_virtual_list(() -> Array[T], key~ : (T) -> K, estimated_row_height? : Double, viewport_height? : () -> Double, scroll_offset? : () -> Double, overscan? : Double, class? : String, id? : String, render~ : (T, Int32) -> @Ui.ViewNode[Msg, @Ui.NoEnv]) -> @Ui.ViewNode[Msg, @Ui.NoEnv]
+pub fn[T, K, Msg] ui_virtual_list(() -> Array[T], key~ : (T) -> K, estimated_row_height? : Double, viewport_height? : () -> Double, scroll_offset? : () -> Double, on_scroll? : ((Double) -> Unit)?, overscan? : Double, class? : String, id? : String, render~ : (T, Int32) -> @Ui.ViewNode[Msg, @Ui.NoEnv]) -> @Ui.ViewNode[Msg, @Ui.NoEnv]
 
 pub fn update_apple_lab(@Ui.UpdateCtx[Unit, AppleLabModel, AppleLabMsg, @Ui.NoEnv], AppleLabMsg) -> @Ui.UpdateStep[AppleLabModel, AppleLabMsg, @Ui.NoEnv]
 
@@ -652,7 +652,7 @@ pub(all) struct PlaygroundModel {
   sig_menubar_active : @Reactive.Signal[String]
   sig_emoji_selected : @Reactive.Signal[String]
   sig_terminal_lines : @Reactive.Signal[Array[@UiKitBehaviors.TerminalLine]]
-  rich_editor_ctrl : @UiKitEditor.RichEditorController
+  rich_editor_ctrl : @EditorCore.RichEditorController
   lab : LabState
 }
 pub fn PlaygroundModel::log_event(Self, String) -> Unit
