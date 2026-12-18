@@ -149,10 +149,10 @@ pub fn specimen_view(
           ) {
             dispatch(LogEvent("Button: Delete"))
           }),
-          @macos.ns_glass_button("Native Glass", on_click=fn() {
+          @native.button("Native Glass", bezel=Glass, on_click=fn() {
             dispatch(LogEvent("Button: Native Glass"))
           }),
-          @macos.ns_button("Native Accent", bezel=Filled, on_click=fn() {
+          @native.button("Native Accent", bezel=Filled, on_click=fn() {
             dispatch(LogEvent("Button: Native Accent"))
           }),
         ])

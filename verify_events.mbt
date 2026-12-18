@@ -351,7 +351,7 @@ fn button_matrix_view(
                       class="text-[11] font-semibold text-muted tracking-wide uppercase",
                     ),
                     @view.hstack(class="items-center gap-2 flex-wrap", [
-                      @macos.ns_button(
+                      @native.button(
                         "Native Filled",
                         bezel=Filled,
                         on_click=fn() {
@@ -360,16 +360,18 @@ fn button_matrix_view(
                         },
                         id="vm-native-filled",
                       ),
-                      @macos.ns_glass_button(
+                      @native.button(
                         "Native Glass",
+                        bezel=Glass,
                         on_click=fn() {
                           ignore(sig_native_clicks.update(fn(n) { n + 1 }))
                           record_active("Native Glass")
                         },
                         id="vm-native-glass",
                       ),
-                      @macos.ns_button(
+                      @native.button(
                         "Native Disabled",
+                        bezel=Push,
                         disabled=true,
                         on_click=fn() { record_blocked_leak("Native Disabled") },
                         id="vm-native-disabled",
@@ -1371,7 +1373,7 @@ fn events_nesting_view(
                           "Row 1 · Embedded NSButton",
                           class="text-[12] text-label",
                         ),
-                        @macos.ns_button(
+                        @native.button(
                           "Native Action",
                           bezel=Filled,
                           on_click=fn() {
@@ -1393,7 +1395,7 @@ fn events_nesting_view(
                         ),
                         @components.reactive_dyn(
                           fn() {
-                            @macos.ns_switch(
+                            @native.switch_toggle(
                               checked=sig_native_scroll_sw.get(),
                               on_toggle=fn(v) {
                                 ignore(sig_native_scroll_sw.set(v))
@@ -1502,7 +1504,7 @@ fn keyboard_focus_view(
         let sig_focus_visits = @components.owned_signal(0)
         let sig_portable_val = @components.owned_signal("Portable @view.input")
         let sig_native_val = @components.owned_signal(
-          "Native @macos.ns_text_field",
+          "Native @native.text_field",
         )
         let sig_input_owner = @components.owned_signal("Tab Step 1")
 
@@ -1849,12 +1851,12 @@ fn keyboard_focus_view(
                 ]),
                 @view.vstack(class="flex-1 min-w-[200] gap-1", [
                   @view.label(
-                    "Native `@macos.ns_text_field`",
+                    "Native `@native.text_field`",
                     class="text-[11px] text-muted",
                   ),
                   @components.reactive_dyn(
                     fn() {
-                      @macos.ns_text_field(
+                      @native.text_field(
                         value=sig_native_val.get(),
                         placeholder="Native AppKit focus owner...",
                         grow=true,

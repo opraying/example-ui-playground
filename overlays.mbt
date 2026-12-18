@@ -858,23 +858,24 @@ pub fn specimen_pro_view(
                         class="text-[11] font-semibold text-muted tracking-wide uppercase",
                       ),
                       @view.hstack(class="items-center gap-2 flex-wrap", [
-                        @macos.ns_glass_button(
+                        @native.button(
                           "Glass Action",
+                          bezel=Glass,
                           on_click=fn() {
                             dispatch(LogEvent("Native Glass Button"))
                           },
                           id="demo-native-btn",
                         ),
-                        @macos.ns_button(
+                        @native.button(
                           "Accent",
                           bezel=Filled,
                           on_click=fn() { dispatch(LogEvent("Native Accent")) },
                           id="demo-native-accent-btn",
                         ),
-                        @macos.ns_button("Push", bezel=Push, on_click=fn() {
+                        @native.button("Push", bezel=Push, on_click=fn() {
                           dispatch(LogEvent("Native Push"))
                         }),
-                        @macos.ns_button(
+                        @native.button(
                           "Large Glass",
                           bezel=Glass,
                           size=Large,
@@ -890,7 +891,7 @@ pub fn specimen_pro_view(
                       @view.hstack(class="items-center gap-2.5 flex-wrap", [
                         @view.hstack(class="items-center gap-2", [
                           @components.reactive_dyn(fn() {
-                            @macos.ns_switch(
+                            @native.switch_toggle(
                               checked=model.sig_switch.get(),
                               on_toggle=fn(v) {
                                 if v != model.switch_on {
@@ -903,7 +904,7 @@ pub fn specimen_pro_view(
                           @view.label("Notify", class="text-[12] text-label"),
                         ]),
                         @components.reactive_dyn(fn() {
-                          @macos.ns_checkbox(
+                          @native.checkbox(
                             "Include draft",
                             checked=model.sig_checkbox.get(),
                             on_toggle=fn(v) {
@@ -919,7 +920,7 @@ pub fn specimen_pro_view(
                             2 => "2"
                             _ => "0"
                           }
-                          @macos.ns_segmented(
+                          @native.segmented(
                             [("0", "Day"), ("1", "Week"), ("2", "Month")],
                             selected=sel,
                             on_select=fn(k) {
@@ -968,7 +969,7 @@ pub fn specimen_pro_view(
                             } else {
                               "MoonBit"
                             }
-                            @macos.ns_pop_up_button(
+                            @native.popup_select(
                               [
                                 ("0", "MoonBit"),
                                 ("1", "Holt Fabric"),
@@ -1008,7 +1009,7 @@ pub fn specimen_pro_view(
                             buf.write_char(hex_ch(c >> 8))
                             buf.write_char(hex_ch(c >> 4))
                             buf.write_char(hex_ch(c))
-                            @macos.ns_color_well(
+                            @native.color_well(
                               hex=buf.to_string(),
                               on_color=fn(hex) {
                                 dispatch(LogEvent("Native Color: " + hex))
@@ -1037,7 +1038,7 @@ pub fn specimen_pro_view(
                         ],
                       ),
                       @components.reactive_dyn(fn() {
-                        @macos.ns_slider(
+                        @native.slider(
                           value=model.sig_slider.get(),
                           min=0.0,
                           max=100.0,
@@ -1047,7 +1048,7 @@ pub fn specimen_pro_view(
                         )
                       }),
                       @components.reactive_dyn(fn() {
-                        @macos.ns_progress_indicator(
+                        @native.progress(
                           value=model.sig_slider.get(),
                           min=0.0,
                           max=100.0,
