@@ -18,12 +18,24 @@ example-ui-playground/.build/out/macos/HoltUiPlayground.app/Contents/MacOS/HoltU
 | :--- | ---: |
 | Five top-level navigation groups (`Apps`, `Elements`, `Styling`, `Platform`, `Motion`) | 5 |
 | Deep verification & Motion Showcase pages (`demos_verify_events.mbt` + `demos_verify_engine.mbt` + `demos_motion.mbt`) | 14 |
-| Kit catalog entries mounted in `example-ui-playground/catalog.mbt` | 91 |
-| Total interactive items (91 Kit specimens + 14 deep verification & Motion Showcase pages) | 105 |
+| Kit catalog entries mounted in `example-ui-playground/catalog.mbt` | 98 |
+| Total interactive items (98 Kit specimens + 14 deep verification & Motion Showcase pages) | 112 |
 | Kit categories covered (`Button`, `Display`, `Choice`, `Input`, `Feedback`, `Overlay`, `Navigation`, `Layout`, `Data`, `Charts`, `Editor`, `Chat`, `Lab`) | 13 |
 | Live DesignSystem presets switchable in footer `SettingsMenu` (`Default`, `Shadcn`, `8-bit`) | 3 |
 | Floating `pointer-events-none` Perf & Reactive HUD (`hud.mbt`) | 1 |
 | Unwired `holt/components` or Motion gaps | 0 |
+
+## Kit additions (E4c / §6.6) — `kit_additions_demo.mbt`
+
+| Sidebar page | Specimen IDs | Kit APIs | Notes |
+| :--- | :--- | :--- | :--- |
+| Elements · Actions › Toolbar | `kit-toolbar` (+ `toolbar`, `title-bar`) | `toolbar` (`leading` / `title` / `trailing`, `placement=Bottom` as a status bar) | `toolbar_header` kept as the second card |
+| Elements · Data › List rows | `list-section` | `list_section`, `list_row` (`detail`, `subtitle`, `chevron`, `disabled`, `selected`, `compact`) | |
+| Elements · Data › Meter & Rating | `meter`, `rating`, `page-indicator` | `meter` (`low` / `high` / `optimum` tones), `rating` (+ `read_only`), `page_indicator` | Rating / dots are controlled: model `rating_val` / `dots_page` |
+| Elements · Primitives › Pull to refresh | `pull-to-refresh` | `pull_to_refresh` (`refreshing`, `title`, `on_refresh`) | Refresh / Finish buttons drive model `ptr_refreshing` |
+| Elements · Inputs › Token input | `token-input` | `token_input` (`on_add` / `on_remove`) | |
+
+`key-value-table` (formerly mislabelled `meter`) still renders `key_value_table`.
 
 ## Wave 10 Deep Verification Pages (`example-ui-playground/catalog.mbt`)
 

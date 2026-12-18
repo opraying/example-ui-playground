@@ -349,6 +349,8 @@ pub fn tree_demo_page(PlaygroundModel, @UiKitSkinCore.SemanticPalette, (Playgrou
 
 pub fn try_core_extra_view(String, PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]?
 
+pub fn try_kit_additions_view(String, PlaygroundModel, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]?
+
 pub fn try_verify_engine_view(String, PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]?
 
 pub fn try_verify_events_view(String, PlaygroundModel, @UiKitSkinCore.SemanticPalette, (PlaygroundMsg) -> Unit) -> @Ui.ViewNode[PlaygroundMsg, @Ui.NoEnv]?
@@ -591,6 +593,9 @@ pub(all) struct PlaygroundModel {
   mut stepper_val : Int32
   mut switch_on : Bool
   modal_open : Bool
+  ptr_refreshing : Bool
+  rating_val : Int32
+  dots_page : Int32
   active_tab : Int32
   draft_note : String
   events : Array[String]
@@ -666,6 +671,9 @@ pub(all) enum PlaygroundMsg {
   StepCount(Int32)
   SetStepper(Int32)
   ToggleSwitch
+  SetPtrRefreshing(Bool)
+  SetRating(Int32)
+  SetDotsPage(Int32)
   ToggleModal(Bool)
   SelectTab(Int32)
   SetDraftNote(String)

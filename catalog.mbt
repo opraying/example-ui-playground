@@ -133,6 +133,15 @@ let cached_demos : Array[DemoEntry] = [
     status: Ready,
   },
   {
+    id: "pull-to-refresh",
+    name: "Pull to refresh",
+    detail: "Scroll + native refresh control",
+    group: Elements,
+    part: "Primitives",
+    icon: "download",
+    status: Ready,
+  },
+  {
     id: "list",
     name: "List",
     detail: "Virtual lists, LazyGrid, reorder (incl. Lists & Scale)",
@@ -217,7 +226,7 @@ let cached_demos : Array[DemoEntry] = [
   {
     id: "toolbar",
     name: "Toolbar",
-    detail: "Title bar and toolbar header",
+    detail: "Kit toolbar, title bar and toolbar header",
     group: Elements,
     part: "Actions",
     icon: "panel-left",
@@ -246,6 +255,15 @@ let cached_demos : Array[DemoEntry] = [
     id: "input",
     name: "Input",
     detail: "Field, password, search, validation",
+    group: Elements,
+    part: "Inputs",
+    icon: "edit",
+    status: Ready,
+  },
+  {
+    id: "token-input",
+    name: "Token input",
+    detail: "Tags as removable tokens",
     group: Elements,
     part: "Inputs",
     icon: "edit",
@@ -504,6 +522,24 @@ let cached_demos : Array[DemoEntry] = [
     group: Elements,
     part: "Data",
     icon: "loader",
+    status: Ready,
+  },
+  {
+    id: "list-rows",
+    name: "List rows",
+    detail: "ListRow and ListSection",
+    group: Elements,
+    part: "Data",
+    icon: "layout-grid",
+    status: Ready,
+  },
+  {
+    id: "indicators",
+    name: "Meter & Rating",
+    detail: "Meter tones, star rating, page dots",
+    group: Elements,
+    part: "Data",
+    icon: "sliders",
     status: Ready,
   },
   {
@@ -865,6 +901,49 @@ pub fn all_categories() -> Array[Category] {
 
 ///|
 let cached_catalog_entries : Array[Entry] = [
+  // Kit additions (E4c / §6.6)
+  {
+    id: "kit-toolbar",
+    name: "Toolbar",
+    category: Actions,
+    summary: "Kit toolbar: leading / title / trailing, top or bottom.",
+  },
+  {
+    id: "list-section",
+    name: "ListSection",
+    category: Data,
+    summary: "ListRow rows in an inset ListSection group.",
+  },
+  {
+    id: "meter",
+    name: "Meter",
+    category: Data,
+    summary: "Gauge; low / high / optimum pick the tone.",
+  },
+  {
+    id: "rating",
+    name: "Rating",
+    category: Inputs,
+    summary: "Whole-star rating; read-only variant.",
+  },
+  {
+    id: "page-indicator",
+    name: "PageIndicator",
+    category: Navigation,
+    summary: "Page dots; press a dot to jump.",
+  },
+  {
+    id: "pull-to-refresh",
+    name: "PullToRefresh",
+    category: Primitives,
+    summary: "Scroll with a native refresh control.",
+  },
+  {
+    id: "token-input",
+    name: "TokenInput",
+    category: Inputs,
+    summary: "Token chips plus a draft field.",
+  },
   {
     id: "button",
     name: "Button",
@@ -1187,7 +1266,7 @@ let cached_catalog_entries : Array[Entry] = [
   },
   { id: "metric", name: "Metric", category: Data, summary: "Metric card.", },
   {
-    id: "meter",
+    id: "key-value-table",
     name: "KeyValueTable",
     category: Data,
     summary: "Key value table.",

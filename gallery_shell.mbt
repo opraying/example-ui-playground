@@ -399,6 +399,9 @@ pub fn initial_playground_model() -> PlaygroundModel {
     sig_palette: @components.owned_signal("indigo"),
     stepper_val: 2,
     switch_on: true,
+    ptr_refreshing: false,
+    rating_val: 3,
+    dots_page: 1,
     modal_open: false,
     active_tab: 0,
     draft_note: "",
@@ -589,6 +592,37 @@ pub fn update_playground(
       ctx.set({
         ..model,
         switch_on: next_on,
+        events: append_event_log(model.events, ev_lbl),
+      })
+    }
+    SetPtrRefreshing(on) => {
+      let ev_lbl = if on {
+        "PullToRefresh: refreshing"
+      } else {
+        "PullToRefresh: done"
+      }
+      model.log_event(ev_lbl)
+      ctx.set({
+        ..model,
+        ptr_refreshing: on,
+        events: append_event_log(model.events, ev_lbl),
+      })
+    }
+    SetRating(v) => {
+      let ev_lbl = "Rating: \{v}"
+      model.log_event(ev_lbl)
+      ctx.set({
+        ..model,
+        rating_val: v,
+        events: append_event_log(model.events, ev_lbl),
+      })
+    }
+    SetDotsPage(p) => {
+      let ev_lbl = "PageIndicator: \{p}"
+      model.log_event(ev_lbl)
+      ctx.set({
+        ..model,
+        dots_page: p,
         events: append_event_log(model.events, ev_lbl),
       })
     }
@@ -1166,7 +1200,11 @@ pub fn view_playground(
                 let kit_ids = match active.id {
                   "link" => ["link-view"]
                   "toggle" => ["toggle-group", "segmented"]
-                  "toolbar" => ["toolbar", "title-bar"]
+                  "toolbar" => ["kit-toolbar", "toolbar", "title-bar"]
+                  "list-rows" => ["list-section"]
+                  "indicators" => ["meter", "rating", "page-indicator"]
+                  "pull-to-refresh" => ["pull-to-refresh"]
+                  "token-input" => ["token-input"]
                   "command" => ["command-palette"]
                   "input" => ["field", "text-area", "search", "secure-field"]
                   "switch" => ["switch"]
@@ -1222,7 +1260,8 @@ pub fn view_playground(
                       gallery_card(
                         e.name,
                         e.summary,
-                        [specimen_view(e, model, pal, dispatch)],
+                        // The card already shows name + summary.
+                        [specimen_view(e, model, pal, dispatch, embed=true)],
                         id="card-" + e.id,
                         hug=true,
                       ),

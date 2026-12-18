@@ -88,21 +88,21 @@ fn test_window_frame_by_testid(
 }
 
 ///|
-test "example-ui-playground catalog has 91 Kit specimens + 14 deep pages (105 total) across 7 Element parts and 79 gallery demos" {
+test "example-ui-playground catalog has 98 Kit specimens + 14 deep pages (112 total) across 7 Element parts and 83 gallery demos" {
   let all = catalog_entries()
-  assert_true(all.length() >= 91)
-  assert_eq(all.length(), 91)
+  assert_true(all.length() >= 98)
+  assert_eq(all.length(), 98)
   assert_eq(all_deep_pages().length(), 14)
-  assert_eq(all.length() + all_deep_pages().length(), 105)
-  assert_eq(all_demos().length(), 79)
+  assert_eq(all.length() + all_deep_pages().length(), 112)
+  assert_eq(all_demos().length(), 83)
   assert_eq(all_categories().length(), 7)
-  assert_eq(count_in_category(None), 91)
-  assert_eq(count_in_category(Some(Primitives)), 12)
-  assert_eq(count_in_category(Some(Actions)), 12)
-  assert_eq(count_in_category(Some(Inputs)), 17)
-  assert_eq(count_in_category(Some(Navigation)), 9)
+  assert_eq(count_in_category(None), 98)
+  assert_eq(count_in_category(Some(Primitives)), 13)
+  assert_eq(count_in_category(Some(Actions)), 13)
+  assert_eq(count_in_category(Some(Inputs)), 19)
+  assert_eq(count_in_category(Some(Navigation)), 10)
   assert_eq(count_in_category(Some(Overlays)), 10)
-  assert_eq(count_in_category(Some(Data)), 18)
+  assert_eq(count_in_category(Some(Data)), 20)
   assert_eq(count_in_category(Some(Documents)), 13)
 
   let pro_ids = [
@@ -115,7 +115,8 @@ test "example-ui-playground catalog has 91 Kit specimens + 14 deep pages (105 to
     "text-area", "progress-ring", "spinner", "segmented", "icon", "drawing-canvas",
     "date-badge", "toggle-group", "empty-state", "pagination", "sheet-panel", "alert-dialog",
     "secure-field", "number-input", "collapsible", "carousel", "avatar-group", "link-view",
-    "aspect-ratio-box", "menubar", "emoji-picker",
+    "aspect-ratio-box", "menubar", "emoji-picker", "kit-toolbar", "list-section",
+    "meter", "rating", "page-indicator", "pull-to-refresh", "token-input", "key-value-table",
   ]
   for id in pro_ids {
     assert_eq(filter_entries(None, id).length() >= 1, true)

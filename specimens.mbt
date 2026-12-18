@@ -11,6 +11,9 @@ pub(all) enum PlaygroundMsg {
   StepCount(Int32)
   SetStepper(Int32)
   ToggleSwitch
+  SetPtrRefreshing(Bool)
+  SetRating(Int32)
+  SetDotsPage(Int32)
   ToggleModal(Bool)
   SelectTab(Int32)
   SetDraftNote(String)
@@ -43,6 +46,9 @@ pub(all) struct PlaygroundModel {
   mut stepper_val : Int32
   mut switch_on : Bool
   modal_open : Bool
+  ptr_refreshing : Bool
+  rating_val : Int32
+  dots_page : Int32
   active_tab : Int32
   draft_note : String
   events : Array[String]
@@ -767,7 +773,11 @@ pub fn specimen_view(
           ]),
         ])
       _ =>
-        match try_core_extra_view(entry.id, model, pal, dispatch) {
+        match
+          (match try_kit_additions_view(entry.id, model, dispatch) {
+            Some(node) => Some(node)
+            None => try_core_extra_view(entry.id, model, pal, dispatch)
+          }) {
           Some(node) => node
           None =>
             match try_verify_events_view(entry.id, model, pal, dispatch) {

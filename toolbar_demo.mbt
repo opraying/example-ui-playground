@@ -16,10 +16,17 @@ pub fn toolbar_demo_page(
   gallery_demo_page(
     "Elements",
     "Toolbar",
-    "Title bar and toolbar header",
+    "Kit toolbar, title bar and toolbar header",
     [
       gallery_card(
-        "Toolbar",
+        "Kit Toolbar",
+        "Leading / title / trailing slots; bottom placement as a status bar",
+        [embed("kit-toolbar")],
+        id="toolbar-card-kit",
+        wide=true,
+      ),
+      gallery_card(
+        "Toolbar header",
         "Action strip",
         [embed("toolbar")],
         id="toolbar-card-bar",

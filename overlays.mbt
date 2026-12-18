@@ -597,7 +597,7 @@ pub fn specimen_pro_view(
             testid="demo-stat-card",
           ),
         ])
-      "meter" =>
+      "key-value-table" =>
         @components.key_value_table(ctx, rows=[
           ("Notes", "64%"),
           ("Proofs", "24%"),
@@ -875,12 +875,9 @@ pub fn specimen_pro_view(
                         @native.button("Push", bezel=Push, on_click=fn() {
                           dispatch(LogEvent("Native Push"))
                         }),
-                        @native.button(
-                          "Large Glass",
-                          bezel=Glass,
-                          size=Large,
-                          on_click=fn() { dispatch(LogEvent("Native Large")) },
-                        ),
+                        @native.button("Large Glass", bezel=Glass, size=Large, on_click=fn() {
+                          dispatch(LogEvent("Native Large"))
+                        }),
                       ]),
                     ]),
                     @view.vstack(class="w-full gap-1.5", [
