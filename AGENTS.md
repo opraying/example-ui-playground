@@ -1,7 +1,7 @@
 # example-ui-playground
 
 Standalone example repository (`opraying/example-ui-playground`), migrated from `holt` `apps/ui-playground`.
-Standalone example under `mbt-examples/` (paired with `boom/holt`, `boom/studio`, and `example-design-studio`); build and release independently.
+Standalone example under `mbt-examples/` (paired with `boom/holt`, `verx/studio`, and `example-design-studio`); build and release independently.
 
 - Consume only public SDKs (`opraying/verx`, `verx/effect` for MoonBit; `verx` / `@verx/*` / `@holt/*` published/linked packages for TS). Never import `opraying/holt/*` internals.
 - Check before committing: `moon check --deny-warn --target native` and `--target js` (per `supported_targets`).
